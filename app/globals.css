@@ -2696,7 +2696,7 @@ button, a { touch-action: manipulation; }
 @media (max-width: 900px) {
   .primary-nav { display: none !important; }
   .mobile-menu-trigger { display: inline-flex !important; }
-  .header-actions .theme-toggle { display: none !important; }
+  .header-actions .theme-toggle { display: inline-flex !important; }
   .mobile-nav-backdrop { position: fixed; inset: 68px 0 0; z-index: 1000; }
   .mobile-nav-panel {
     position: fixed;
@@ -2723,7 +2723,8 @@ button, a { touch-action: manipulation; }
   }
 }
 @media (max-width: 600px) {
-  .header-actions { display: none !important; }
+  .header-actions { display: flex !important; align-items: center; }
+  .header-actions .header-cta { display: none !important; }
   .mobile-nav-backdrop { inset-block-start: 68px; }
   .mobile-nav-panel {
     inset-block-start: 68px;

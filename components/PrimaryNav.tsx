@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import ThemeToggle from "@/components/ThemeToggle";
 import { services } from "@/data/services";
 
 const links: { href: string; label: string; icon: LucideIcon }[] = [
@@ -284,7 +283,6 @@ export default function PrimaryNav() {
                     <Link href="/contact" className="mobile-nav-cta" onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
                       Start a project <ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" />
                     </Link>
-                    <div className="mobile-nav-theme"><ThemeToggle mobile /></div>
                   </div>
                 </div>
               </div>
