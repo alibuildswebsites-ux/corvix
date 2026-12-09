@@ -1,0 +1,48 @@
+{
+  "name": "Performance (Core Web Vitals)",
+  "score": 68,
+  "weight": 10,
+  "what_works": [
+    "Every route is static/prerendered (build output: \u25cb/\u25cf only) and served cache-HIT from Vercel edge",
+    "Homepage HTML is 76,724 bytes; main CSS \u224821.6 KB gz; two font families via next/font with display:swap and preload",
+    "Local portfolio imagery is WebP at 12\u2013130 KB with responsive sizes/srcset; LCP element on the homepage is text (no hero image weight)"
+  ],
+  "findings": [
+    {
+      "title": "Field Core Web Vitals are unmeasured \u2014 no pass can be claimed",
+      "severity": "High",
+      "description": "No CrUX/GSC/PageSpeed credentials are configured (google_auth.py --check: Tier -1, all missing), and the local Lighthouse run in this environment failed (Chrome debugging port error in lighthouse_agentic.py). All performance evidence here is lab/proxy only.",
+      "recommendation": "Connect the domain to Search Console + CrUX (domain migration first), then re-run this audit's Performance section against p75 field data before making any CWV claims in copy.",
+      "effort": "Medium",
+      "surface": "Hosting/DNS",
+      "verify_check": "CrUX p75 LCP/INP/CLS for the homepage template are recorded in the recheck; score revised from field data."
+    },
+    {
+      "title": "Shared JS/CSS payload is heavy for a marketing site",
+      "severity": "Medium",
+      "description": "Largest built chunks gzip to \u224868.9 KB, 67.8 KB, 64.2 KB, 59.7 KB and 40.5 KB before page chunks; app/globals.css is 2,848 lines / 129 KB raw (\u224821.6 KB gz for the main stylesheet). GSAP + framer-motion are both dependencies, and components/HeroCanvas.tsx (three) and components/ProjectConsole.tsx are unreferenced in current source but the animation stack is loaded sitewide via layout/scroll-reveal.",
+      "recommendation": "Audit which animation library each surface needs, lazy-load below-fold sections (Testimonials, portfolio consoles), prune unused CSS/dead components and dependencies in one measured pass.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "Before/after chunk sizes recorded; lab INP/LCP do not regress and total homepage transfer drops measurably."
+    },
+    {
+      "title": "Fill images ship without width/height attributes",
+      "severity": "Medium",
+      "description": "page_checks.py: homepage 2/2 and case-study template 1/1 images missing dimensions (next/image fill). Containers appear aspect-constrained in layout, which mitigates shift, but the attribute-level signal is absent.",
+      "recommendation": "Verify each fill container has a CSS aspect-ratio; keep sizes attributes correct after the domain migration. Confirm with field CLS once CrUX is connected.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "CLS (field) stays <0.1 on templates with fill images."
+    },
+    {
+      "title": "Motion-heavy hero interactions have no INP measurement",
+      "severity": "Low",
+      "description": "Kinetic headline rotation, GSAP scroll reveals (data-reveal) and the agent-builder widget run on the homepage; reduced-motion handling exists ('Pause headline motion', prefers-reduced-motion in theme init) but interaction latency is unmeasured.",
+      "recommendation": "Measure INP in the lab (throttled) and field after GSC connection; ensure the pause-motion control is keyboard-operable with a \u226544px target.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Lab INP <200 ms on homepage interactions; pause control passes touch-target checks."
+    }
+  ]
+}

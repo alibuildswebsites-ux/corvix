@@ -1,0 +1,1180 @@
+{
+  "meta": {
+    "domain": "corvix-pi.vercel.app",
+    "url": "https://corvix-pi.vercel.app/",
+    "audit_date": "2026-12-09",
+    "pages_crawled": 41,
+    "html_pages": 41,
+    "sitemap_urls": 40,
+    "data_sources": [
+      "crawl_site (Stage 0, 41 pages, complete)",
+      "render_page",
+      "sitemap_discovery --expand",
+      "transport_check",
+      "page_checks (homepage + 6 templates)",
+      "keyword_discover (autocomplete disabled)",
+      "agentic_check",
+      "analyze_visual + screenshots",
+      "content_quality",
+      "WebSearch (brand/category/competitor spot-checks)"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX / PageSpeed Insights API (no key)",
+      "DataForSEO",
+      "Moz/Bing backlinks (Tier 0 only)",
+      "Local Lighthouse (Chrome launch failed in audit environment)"
+    ]
+  },
+  "summary": {
+    "health_score": 67,
+    "business_type": "Agency (professional services) \u2014 software/AI development with Austin local-service pages and business-formation support",
+    "top_findings": [
+      "Canonical host is the unowned corvix-pi.vercel.app subdomain while corvix.com/.co/.ca are held by unrelated same-name entities \u2014 domain authority and entity signals sit on borrowed brand land",
+      "Content depth: 19/41 pages under 300 words; case studies at ~126 words and blog guides at ~390 words are too thin for their titles/intent",
+      "Systemic social metadata gaps: og:image missing on 33/40 sitemap URLs and og:url missing on 17 (child metadata overrides root OG)",
+      "Field Core Web Vitals are completely unmeasured (no GSC/CrUX/PSI credentials; local Lighthouse failed) \u2014 no performance pass can be claimed",
+      "Entity graph is fragmented (no @id/sameAs, apple-touch icon as logo) at the exact moment the Corvix name collides with at least five unrelated web entities"
+    ],
+    "quick_wins": [
+      "Fix og:image/og:url defaults across all templates (33 URLs)",
+      "Apply fixes/04 title/description proposals (6 short titles, 9 short descriptions)",
+      "Publish the organisation @graph (fixes/01) and BreadcrumbList pattern (fixes/02)",
+      "Add truthful sitemap lastModified values from content-change dates",
+      "Owner-confirmed Content-Signal line in robots.txt (fixes/03)"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 88,
+      "weight": 22,
+      "what_works": [
+        "HTTPS in one 308 hop, TLS 1.3, certificate verified (51 days to expiry, Vercel-managed)",
+        "Security headers present: HSTS, CSP, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy (transport_check.py)",
+        "robots.txt reachable, Allow: / for *, declares sitemap; sitemap.xml valid, 40 URLs, 0 duplicates/invalid",
+        "All 41 crawled pages return 200; 0 broken internal links, 0 redirect chains, 0 orphan or uncrawled sitemap URLs",
+        "Self-referencing canonical on every crawled page; Google Search Console verification meta present in root layout",
+        "Production build passes (46 static routes, TypeScript clean) \u2014 npm run build exit 0 on 2026-12-09"
+      ],
+      "findings": [
+        {
+          "title": "Canonical host is a Vercel subdomain, not a brand domain",
+          "severity": "High",
+          "description": "SITE_URL falls back to https://corvix-pi.vercel.app (lib/site.ts) and every canonical, sitemap URL and JSON-LD url uses it. The plain names corvix.com/.co/.tech/.ca are held by unrelated entities (WebSearch, 2026-12-09), so the brand's authority, email identity (alibuildswebsites@gmail.com) and entity signals sit on a shared *.vercel.app host that the business does not own.",
+          "recommendation": "Register/attach an owned domain (e.g. corvix\u2026 on .com/.dev/.agency that is actually obtainable), set NEXT_PUBLIC_SITE_URL to it, 301 every path from corvix-pi.vercel.app, and re-verify in Search Console as a domain property.",
+          "effort": "Medium",
+          "surface": "Hosting/DNS",
+          "verify_check": "Canonical/og/sitemap host is the owned domain; old host returns single-hop 301s; GSC shows the domain property with the new sitemap submitted."
+        },
+        {
+          "title": "www sibling host fails TLS hostname verification",
+          "severity": "Low",
+          "description": "transport_check.py: www.corvix-pi.vercel.app resolves but the *.vercel.app certificate does not cover it (SSLError hostname mismatch). Anyone linking/sharing the www form hits a browser warning.",
+          "recommendation": "With the owned domain, configure apex + www with www\u2192apex 301 and a certificate covering both hosts.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "transport_check.py shows www resolves, TLS verifies, and lands on the same final URL."
+        },
+        {
+          "title": "HSTS lacks includeSubDomains and preload",
+          "severity": "Low",
+          "description": "Strict-Transport-Security is max-age=31536000 only (next.config.ts); transport_check.py flags includeSubDomains missing and preload requirements unmet.",
+          "recommendation": "After the owned domain serves HTTPS on all subdomains, add includeSubDomains. Only submit to the preload list for the registrable domain once every subdomain is HTTPS \u2014 never for the vercel.app subdomain.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "transport_check.py reports no HSTS preload gaps applicable to the owned domain."
+        },
+        {
+          "title": "Sitemap lastmod only present on blog posts (12/40 URLs)",
+          "severity": "Low",
+          "description": "app/sitemap.ts sets lastModified only for blogRoutes; static, Austin, service and case-study routes omit it. sitemap_discovery.py confirms lastmod_count=12 of 40.",
+          "recommendation": "Add truthful lastModified values from real content-change dates (e.g. per-file git history or a content data field); never emit today's date automatically.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "sitemap_discovery.py lastmod_count rises with accurate dates and no lastmod_invalid_count."
+        },
+        {
+          "title": "CSP relies on 'unsafe-inline' for scripts and styles",
+          "severity": "Low",
+          "description": "transport_check.py flags 'unsafe-inline' in script-src. This is driven by the beforeInteractive theme-init inline script in app/layout.tsx and Next/style requirements.",
+          "recommendation": "Keep for now (site is static, no user content); evaluate a nonce/hash for the theme script during the domain migration. Do not weaken frame-ancestors/object-src.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "transport_check.py CSP issues list no longer contains 'unsafe-inline' for script-src, with the theme still applying before paint."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 56,
+      "weight": 23,
+      "what_works": [
+        "Service pages carry substantive, boundary-aware copy (e.g. business-setup states legal/tax decisions stay with qualified professionals)",
+        "Business/legal guides carry real disclaimers and primary sources (FinCEN, Texas Comptroller) \u2014 app/locations/austin-tx/business-setup/page.tsx, data/blogs.ts sources on 3 posts",
+        "Case studies are honest: scope/capabilities only, an explicit verification-note slot, and no invented metrics or fake testimonials (the Testimonials component is a delivery-standards/process section, not quoted clients)"
+      ],
+      "findings": [
+        {
+          "title": "19 of 41 pages are under 300 words; case studies are the thinnest",
+          "severity": "High",
+          "description": "crawl_site.py word counts: 19/41 pages <300w and 11 <200w. All five case studies measure 123\u2013172 words (median 126 by crawl) \u2014 client/project-type/lede, scope paragraph, capability list, tags, links \u2014 with no challenge, approach, timeline, role, or outcome section (app/case-studies/[slug]/page.tsx).",
+          "recommendation": "Expand each case study to ~600\u2013900 words from project records: challenge, approach, technology, Corvix role, constraints, and outcomes only where the client/project record verifies them. Keep the honest no-invented-metrics stance.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-crawl shows every case study \u2265600 words and page_checks.py thin-content findings cleared without unverifiable claims."
+        },
+        {
+          "title": "Blog guides are too thin for their promised scope",
+          "severity": "High",
+          "description": "12 posts measure 313\u2013465 words (median 390) while titles promise production guides/blueprints (e.g. 'RAG Architectures: Implementing Secure Knowledge Bases'). All 12 are dated within 2026-03-25 to 2026-04-22 (sitemap lastmod), and only 3 carry a Sources section.",
+          "recommendation": "Deepen the three highest-intent posts first (AI agents Austin, RAG architectures, Texas LLC) to 1,200+ words with steps, decision criteria, verified figures and primary-source links; add Sources sections to the rest.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Target posts exceed 1,200 visible words (page_checks.py) and every post renders a Sources section."
+        },
+        {
+          "title": "No named humans behind the expertise (E-E-A-T gap)",
+          "severity": "Medium",
+          "description": "Blog authors are three team labels only ('Corvix Engineering' \u00d77, 'Corvix AI Lab' \u00d73, 'Corvix Business' \u00d72 in data/blogs.ts); the About page names no founders, engineers or reviewers, and there are no author pages. WebSearch shows a LinkedIn founder profile, but the site itself never names a person.",
+          "recommendation": "Publish named author/reviewer bios (with only owner-confirmed names, roles and credentials), link them from articles and About, and reference them from Article/Organization schema via @id.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Articles show a named author (and reviewer where applicable) linking to a bio page; no credential appears that the owner has not confirmed."
+        },
+        {
+          "title": "Thin hub and listing pages",
+          "severity": "Medium",
+          "description": "/services measures 101 words, blog category pages 97\u2013192 words, /portfolio 265 words (crawl_site.py) \u2014 index pages that give searchers and AI extractors almost no answer text.",
+          "recommendation": "Add a 120\u2013200 word intent-matched intro block per hub (what the category/service set covers, who it is for, how to choose), keeping listings below it.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Hub pages exceed 300 words with a direct-answer first paragraph; titles/H1s unchanged."
+        },
+        {
+          "title": "Stale framework framing on performance content",
+          "severity": "Low",
+          "description": "One post is titled 'Next.js 15 Enterprise Production Guide' while the site itself runs Next.js 16.3.1 (package.json) and another post guides readers on Next.js 16; no dateModified exists anywhere to signal review cycles.",
+          "recommendation": "Refresh or retitle the Next.js 15 post to the version actually covered, add dateModified to Article schema driven by a real reviewed-on field, and set a quarterly re-verification pass for framework/legal posts.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Refreshing pass complete: no post title names a superseded major version as current guidance."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 66,
+      "weight": 20,
+      "what_works": [
+        "Unique titles and meta descriptions on all 41 crawled pages (0 duplicates); exactly one H1 per page",
+        "Title lengths within 19\u201360 chars and descriptions within 59\u2013155 chars site-wide; no title or description exceeds limits",
+        "Self-referencing canonicals everywhere; descriptive link text (homepage page_checks: generic anchors 0, links without text 0)"
+      ],
+      "findings": [
+        {
+          "title": "og:image missing on 33 of 40 sitemap URLs; og:url missing on 17",
+          "severity": "Medium",
+          "description": "Checked all 40 sitemap URLs 2026-12-09: 33 lack og:image and 17 lack og:url, with 1 mismatch (/blog og:url points at the homepage instead of /blog). Root cause in code: child layouts/generateMetadata define openGraph without images/url (e.g. app/about/layout.tsx, app/services/[slug]/page.tsx, app/blog/[slug]/page.tsx), overriding the root layout's OG block.",
+          "recommendation": "Add a default openGraph image (root opengraph-image convention or shared images array) plus url in every metadata object, per-template. See fixes/04-titles-and-descriptions.csv rationale and ACTION-PLAN week-1 items.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-check of all sitemap URLs shows 0 missing og:image and og:url == canonical on every indexable page; page_checks.py og findings cleared on sampled templates."
+        },
+        {
+          "title": "Six titles under 30 chars; nine descriptions under 120 chars",
+          "severity": "Medium",
+          "description": "Titles: blog categories (20/26/29 chars), /disclaimer (19), /privacy (23), /terms (27). Descriptions under 120 chars on 9 URLs, worst /privacy at 59 chars (crawl_site.py desc_len).",
+          "recommendation": "Apply the proposed titles/descriptions in fixes/04-titles-and-descriptions.csv (all within 60/160 limits, intent-matched, no new factual claims).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-crawl: 0 titles <30 chars and 0 descriptions <120 chars on indexable pages."
+        },
+        {
+          "title": "Generic H1s on key landing pages",
+          "severity": "Low",
+          "description": "/blog H1 is 'Blog', /about is 'About Corvix', case-study H1s repeat the project type, and the homepage H1 ('We build software that scales.') carries no Austin/AI/agency terms \u2014 search intent is carried by the <title> alone.",
+          "recommendation": "Rewrite H1s to state the offer + audience/place (keeping titles as-is where they already work); keep one H1 per page and the kinetic headline treatment on the homepage.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Crawl shows intent-bearing H1s; no duplicate H1s introduced."
+        },
+        {
+          "title": "Duplicate H1 'Blog' on the paginated archive",
+          "severity": "Low",
+          "description": "crawl_site.py duplicate H1s: 'Blog' on both /blog and /blog/page/2 (the latter is noindex per app/blog/page/[page]/page.tsx metadata).",
+          "recommendation": "Suffix the paginated H1 ('Blog \u2014 Page 2'). Low priority while the page stays noindex.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Duplicate-H1 list empty on re-crawl."
+        },
+        {
+          "title": "Homepage intent is split across three offers",
+          "severity": "Medium",
+          "description": "The title targets software/AI agency search, but the hero and homepage promote web/mobile engineering, applied AI and U.S. business setup equally (components/HomeHero.tsx), and blog keyword discovery shows 'ai agents' and 'business setup' as the site's joint-topical clusters. Searchers landing for one offer meet three.",
+          "recommendation": "Decide the primary homepage entity offer (software/AI agency; business setup as a secondary program) and mirror that hierarchy in the hero answer block (fixes/05-copy-and-offsite.md), services order, and internal-link emphasis.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Homepage first 100 words state one primary offer with the secondary offer clearly subordinated; Austin hub remains the local landing target."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 54,
+      "weight": 10,
+      "what_works": [
+        "Valid JSON-LD on every sampled template (page_checks jsonld_invalid = 0)",
+        "Type coverage: ProfessionalService sitewide (root layout), Service on service/Austin pages, Article on posts, CreativeWork on case studies"
+      ],
+      "findings": [
+        {
+          "title": "Fragmented entity graph: no @id, no sameAs, logo is an apple-touch icon",
+          "severity": "High",
+          "description": "The root ProfessionalService (app/layout.tsx) has no @id and no sameAs, uses apple-touch-icon.png (a 180px home-screen icon) as 'logo', and a gmail address. Every Service/Article/CreativeWork script re-declares an unlinked Organization 'Corvix' node, so crawlers see many disconnected entities.",
+          "recommendation": "Adopt fixes/01-organization-schema.jsonld: one @graph with @id for the organization, a real logo image, verified sameAs only, and @id references from all other scripts.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Rich Results Test / schema validator shows one connected graph; logo URL is a dedicated logo asset, not an apple-touch icon."
+        },
+        {
+          "title": "No BreadcrumbList schema despite breadcrumb UI",
+          "severity": "Medium",
+          "description": "Service, blog and Austin pages render visual breadcrumbs (PageHeader) but emit no BreadcrumbList JSON-LD.",
+          "recommendation": "Add BreadcrumbList per template (pattern in fixes/02-service-schema.jsonld) generated from the same breadcrumb data used by the UI.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validator shows BreadcrumbList on sampled service/post/Austin pages matching the visible breadcrumbs."
+        },
+        {
+          "title": "Article schema lacks image, dateModified and publisher logo",
+          "severity": "Medium",
+          "description": "app/blog/[slug]/page.tsx Article has headline/description/datePublished/author(Organization)/publisher(name+url)/mainEntityOfPage only. Posts have no cover images, so no image property is possible today.",
+          "recommendation": "When post covers exist (Images finding), add image + publisher.logo and a reviewed-on dateModified; link author to a Person/team @id once bios exist.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validator shows complete Article on sampled posts once covers land; before that, no fabricated image/date values."
+        },
+        {
+          "title": "Service schema is minimal on /services/* pages",
+          "severity": "Medium",
+          "description": "Service JSON-LD (app/services/[slug]/page.tsx) has name/description/provider and an OfferCatalog of Offers with no url, price, areaServed or serviceType; only Austin variants add areaServed.",
+          "recommendation": "Enrich from data/services.ts (serviceType from details, url, areaServed, provider @id) per fixes/02-service-schema.jsonld.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validator shows Service with url/areaServed/serviceType on all six service pages."
+        },
+        {
+          "title": "FAQ content on Austin pages has no FAQPage mirror",
+          "severity": "Low",
+          "description": "app/locations/austin-tx/page.tsx and business-setup render real Q&A (remote-first delivery, AI data privacy, international formation) with no FAQPage JSON-LD.",
+          "recommendation": "Mirror the visible Q&A as FAQPage JSON-LD generated from the same data array. Expectation-setting: FAQ rich results are restricted, but the markup still aids extraction and consistency.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "FAQPage validates and exactly matches the visible questions/answers."
+        },
+        {
+          "title": "Case-study CreativeWork typing is underspecified",
+          "severity": "Low",
+          "description": "Case studies emit CreativeWork with name/description/genre/creator/image but no url to the live project, date, or creator @id (app/case-studies/[slug]/page.tsx).",
+          "recommendation": "Add url (item.liveUrl), creator @id and the project link already rendered in the page body.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validator shows url + linked creator on sampled case studies."
+        }
+      ]
+    },
+    {
+      "name": "Performance (Core Web Vitals)",
+      "score": 68,
+      "weight": 10,
+      "what_works": [
+        "Every route is static/prerendered (build output: \u25cb/\u25cf only) and served cache-HIT from Vercel edge",
+        "Homepage HTML is 76,724 bytes; main CSS \u224821.6 KB gz; two font families via next/font with display:swap and preload",
+        "Local portfolio imagery is WebP at 12\u2013130 KB with responsive sizes/srcset; LCP element on the homepage is text (no hero image weight)"
+      ],
+      "findings": [
+        {
+          "title": "Field Core Web Vitals are unmeasured \u2014 no pass can be claimed",
+          "severity": "High",
+          "description": "No CrUX/GSC/PageSpeed credentials are configured (google_auth.py --check: Tier -1, all missing), and the local Lighthouse run in this environment failed (Chrome debugging port error in lighthouse_agentic.py). All performance evidence here is lab/proxy only.",
+          "recommendation": "Connect the domain to Search Console + CrUX (domain migration first), then re-run this audit's Performance section against p75 field data before making any CWV claims in copy.",
+          "effort": "Medium",
+          "surface": "Hosting/DNS",
+          "verify_check": "CrUX p75 LCP/INP/CLS for the homepage template are recorded in the recheck; score revised from field data."
+        },
+        {
+          "title": "Shared JS/CSS payload is heavy for a marketing site",
+          "severity": "Medium",
+          "description": "Largest built chunks gzip to \u224868.9 KB, 67.8 KB, 64.2 KB, 59.7 KB and 40.5 KB before page chunks; app/globals.css is 2,848 lines / 129 KB raw (\u224821.6 KB gz for the main stylesheet). GSAP + framer-motion are both dependencies, and components/HeroCanvas.tsx (three) and components/ProjectConsole.tsx are unreferenced in current source but the animation stack is loaded sitewide via layout/scroll-reveal.",
+          "recommendation": "Audit which animation library each surface needs, lazy-load below-fold sections (Testimonials, portfolio consoles), prune unused CSS/dead components and dependencies in one measured pass.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "Before/after chunk sizes recorded; lab INP/LCP do not regress and total homepage transfer drops measurably."
+        },
+        {
+          "title": "Fill images ship without width/height attributes",
+          "severity": "Medium",
+          "description": "page_checks.py: homepage 2/2 and case-study template 1/1 images missing dimensions (next/image fill). Containers appear aspect-constrained in layout, which mitigates shift, but the attribute-level signal is absent.",
+          "recommendation": "Verify each fill container has a CSS aspect-ratio; keep sizes attributes correct after the domain migration. Confirm with field CLS once CrUX is connected.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "CLS (field) stays <0.1 on templates with fill images."
+        },
+        {
+          "title": "Motion-heavy hero interactions have no INP measurement",
+          "severity": "Low",
+          "description": "Kinetic headline rotation, GSAP scroll reveals (data-reveal) and the agent-builder widget run on the homepage; reduced-motion handling exists ('Pause headline motion', prefers-reduced-motion in theme init) but interaction latency is unmeasured.",
+          "recommendation": "Measure INP in the lab (throttled) and field after GSC connection; ensure the pause-motion control is keyboard-operable with a \u226544px target.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Lab INP <200 ms on homepage interactions; pause control passes touch-target checks."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 62,
+      "weight": 10,
+      "what_works": [
+        "llms.txt and llms-full.txt present (200, Lighthouse llms.txt pass) with services, Austin pages and contact details",
+        "robots.txt allows all agents via * with no accidental AI-crawler blocks; primary content is server-rendered (644 words without JS, agentic_check.py)",
+        "No hidden AI-directive text anywhere (crawl ai_directive_pages = []); service pages give extractable one-paragraph definitions"
+      ],
+      "findings": [
+        {
+          "title": "Brand entity is ambiguous across the web \u2014 'Corvix' is a crowded name",
+          "severity": "High",
+          "description": "WebSearch (2026-12-09) for the brand returns corvix.co (Colombia SaaS), corvix.tech, corvix.ca (Canadian web studio), corvix.com (domain sale), a ThemeForest 'Corvix' theme, plus LinkedIn 'Crovix Labs' and 'Corvx/Cvorix' firms. This site appears, but always inside a crowd of same-name entities, and no sameAs graph on the site disambiguates it.",
+          "recommendation": "Owned domain + fixes/01 sameAs graph + consistent LinkedIn/GitHub profiles (fixes/05) so entity resolution points at one Corvix.",
+          "effort": "Medium",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Brand queries return this Corvix's owned domain/profiles as the dominant entity cluster in the 30-day recheck."
+        },
+        {
+          "title": "Absent from top WebSearch results for category queries",
+          "severity": "Medium",
+          "description": "Search & Entity Grounding Check (WebSearch Proxy), 2026-12-09: site absent from returned top results for 'AI agent development agency Austin TX', 'hire web development agency Austin Texas Next.js', and 'Texas LLC formation service Austin' \u2014 dedicated local competitors dominate those SERPs. Brand queries do surface the site and its LinkedIn presence.",
+          "recommendation": "Answer-block citability pass (fixes/05), deepen Austin service pages with local proof, and earn third-party mentions (directories, partner/client links) over the next 60 days.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "30-day recheck shows the site cited for \u22651 category/use-case query; no volume claims made from proxy data."
+        },
+        {
+          "title": "No deliberate AI-crawler policy or Content-Signal",
+          "severity": "Low",
+          "description": "agentic_check.py: robots-ai-groups = info (no named groups), content-signal = info (none declared). Everything falls through to *.",
+          "recommendation": "Owner to confirm the training policy, then adopt fixes/03-robots-or-llms.txt (draft: search=yes, ai-input=yes, ai-train=no) or amend the signal before publishing.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "robots.txt carries the owner-confirmed Content-Signal line; agentic_check.py content-signal = pass."
+        },
+        {
+          "title": "Markdown delivery absent; llms.txt structure can be tightened",
+          "severity": "Low",
+          "description": "agentic_check.py markdown-delivery: /index.md 404, no Accept negotiation. llms.txt passes Lighthouse rules with two info notes (plain-text list items inside the 'Core Capabilities & Services' H2 section).",
+          "recommendation": "Optional: restructure llms.txt capabilities as linked list items (fixes/05 guidance). Markdown negotiation is a P1 nicety, not a blocker for a server-rendered site.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "agentic_check.py llms.txt format_notes empty on re-run."
+        },
+        {
+          "title": "WebMCP / agent discovery files are N/A for this brochure site",
+          "severity": "Info",
+          "description": "agentic_check.py: webmcp-entry-point N/A, well-known api-catalog/agent-card/UCP/ARD all 404 (expected \u2014 no API/OAuth/commerce surface), contact form unannotated (0/1 forms).",
+          "recommendation": "No action unless a client portal/API launches. Revisit WebMCP form annotation when the contact/widget forms become transactional.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run at next audit; N/A items remain consciously accepted."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 70,
+      "weight": 5,
+      "what_works": [
+        "Alt text is complete on crawled imagery (0 missing of 12) and descriptive on project previews",
+        "Local photography/screenshots are WebP (12\u2013130 KB) served responsively via next/image sizes/srcset",
+        "Homepage OG image exists at 1200\u00d7630 (106 KB)"
+      ],
+      "findings": [
+        {
+          "title": "33 of 40 URLs have no og:image; blog posts have no cover imagery at all",
+          "severity": "Medium",
+          "description": "Site-wide check of all sitemap URLs: og:image missing on 33/40. Sampled posts/services render zero <img> elements (page_checks.py), so articles/tech pages have nothing visual to share or hold scrollers.",
+          "recommendation": "Generate per-template OG/cover images (post covers + default OG) \u2014 see On-Page finding 1. Prioritize the 12 blog posts and 6 service pages.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "All indexable URLs return og:image; sampled posts render a cover image with dimensions/alt."
+        },
+        {
+          "title": "Fill images lack explicit dimensions",
+          "severity": "Low",
+          "description": "Same evidence as the Performance finding: next/image fill instances (homepage featured work, case-study hero) emit no width/height attributes.",
+          "recommendation": "Confirm aspect-ratio containers in CSS for each fill usage; document the pattern for future components.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "No layout shift attributable to fill images in lab/field CLS checks."
+        },
+        {
+          "title": "Repeated generic alt pattern on project imagery",
+          "severity": "Low",
+          "description": "Alt text follows '\u3008title\u3009 interface preview' (app/page.tsx, PortfolioCard, case studies) \u2014 accurate but interchangeable across projects.",
+          "recommendation": "Differentiate alt by client, product and visible content (e.g. 'Lutz Roofing commercial roofing website homepage hero').",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "No two project images share identical alt text in a re-crawl spot check."
+        },
+        {
+          "title": "Scaffold assets still shipped in /public",
+          "severity": "Low",
+          "description": "public/ contains untouched Next.js scaffold SVGs (file.svg, globe.svg, next.svg, window.svg, vercel.svg) and a 284 KB android-chrome-512 icon (referenced by site.webmanifest).",
+          "recommendation": "Remove unused scaffold assets; compress/resize the 512 icon to what the manifest needs.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "/public contains only used assets; manifest icons still resolve."
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume is unmeasured without a paid keyword tool or GSC. Numeric fields are null per the strict-null rule; difficulty/opportunity are SERP-inferred from 2026-12-09 spot-checks.",
+    "items": [
+      {
+        "keyword": "AI agent development Austin",
+        "cluster": "AI agents",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx/ai-development"
+      },
+      {
+        "keyword": "custom AI agents for business",
+        "cluster": "AI agents",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/services/ai-integrations"
+      },
+      {
+        "keyword": "secure RAG architecture knowledge base",
+        "cluster": "AI agents",
+        "intent": "Informational",
+        "est_difficulty": "Medium",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases"
+      },
+      {
+        "keyword": "software development agency Austin",
+        "cluster": "Austin agency",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx"
+      },
+      {
+        "keyword": "web development agency Austin Next.js React",
+        "cluster": "Austin agency",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      },
+      {
+        "keyword": "mobile app development Austin",
+        "cluster": "Austin agency",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development"
+      },
+      {
+        "keyword": "React Native development Austin",
+        "cluster": "Mobile",
+        "intent": "Commercial",
+        "est_difficulty": "Medium",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development"
+      },
+      {
+        "keyword": "Texas LLC formation Austin guide",
+        "cluster": "Business setup",
+        "intent": "Informational",
+        "est_difficulty": "High",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide"
+      },
+      {
+        "keyword": "EIN application non-resident founders",
+        "cluster": "Business setup",
+        "intent": "Informational",
+        "est_difficulty": "Medium",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents"
+      },
+      {
+        "keyword": "Wyoming LLC global founders",
+        "cluster": "Business setup",
+        "intent": "Informational",
+        "est_difficulty": "Medium",
+        "opportunity": "Low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders"
+      },
+      {
+        "keyword": "business automation integrations agency",
+        "cluster": "Automation",
+        "intent": "Commercial",
+        "est_difficulty": "Medium",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/services/business-automation"
+      },
+      {
+        "keyword": "AI agents vs chatbots architecture",
+        "cluster": "AI agents",
+        "intent": "Informational",
+        "est_difficulty": "Medium",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift"
+      },
+      {
+        "keyword": "Next.js production performance Core Web Vitals",
+        "cluster": "Engineering",
+        "intent": "Informational",
+        "est_difficulty": "Medium",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls"
+      },
+      {
+        "keyword": "React 19 production guide",
+        "cluster": "Engineering",
+        "intent": "Informational",
+        "est_difficulty": "Low",
+        "opportunity": "Low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app"
+      },
+      {
+        "keyword": "technical SEO website growth services",
+        "cluster": "Growth",
+        "intent": "Commercial",
+        "est_difficulty": "Low",
+        "opportunity": "Low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/services/growth-infrastructure"
+      },
+      {
+        "keyword": "US business formation support founders",
+        "cluster": "Business setup",
+        "intent": "Transactional",
+        "est_difficulty": "High",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://corvix-pi.vercel.app/services/business-setup"
+      },
+      {
+        "keyword": "startup MVP development Austin",
+        "cluster": "Austin agency",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://corvix-pi.vercel.app/services/web-development"
+      },
+      {
+        "keyword": "SaaS product development agency",
+        "cluster": "Software",
+        "intent": "Commercial",
+        "est_difficulty": "High",
+        "opportunity": "Low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not spot-checked (WebSearch)",
+        "serp_features": [],
+        "recommended_action": "Create dedicated page",
+        "target_url": "https://corvix-pi.vercel.app/portfolio"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "How does a remote-first software development partner serve Austin teams?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "How does Corvix handle AI data privacy for Austin enterprises?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "Can Corvix help out-of-state or international founders form a business in Texas?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "How much does it cost to form an LLC in Texas?",
+        "source_type": "inferred_question",
+        "intent": "Transactional",
+        "funnel_stage": "TOFU",
+        "answered_on_site": false,
+        "target_url": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "Do non-resident founders need an SSN to get an EIN?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+        "serp_format": "How-to steps"
+      },
+      {
+        "question": "What is the difference between AI agents and chatbots?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "What does a web development engagement in Austin cost and how long does it take?",
+        "source_type": "inferred_question",
+        "intent": "Commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": false,
+        "target_url": "https://corvix-pi.vercel.app/services/web-development",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "Which stack do Austin Series A startups choose for Next.js and RAG?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+        "serp_format": "Direct answer block"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Top organic SERP overlap on Austin AI/web-development category queries (WebSearch, 2026-12-09)",
+    "competitors": [
+      "codestreaks.com",
+      "lonestarcoders.com",
+      "desss.com"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Dedicated Austin service pages",
+        "your_site": "5 Austin pages (hub + web, AI, mobile, business setup)",
+        "competitors": "Each competitor fields multiple Austin service/tech pages",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Local entity proof",
+        "your_site": "'Austin-based'/'remote-first' claims, no address, phone or GBP signals published",
+        "competitors": "DESSS publishes an East Austin office address in SERP snippets; Codestreaks claims Austin base",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Proof and outcomes",
+        "your_site": "5 case studies at ~126 words each, scope-only, no outcomes/metrics",
+        "competitors": "Service pages foreground delivered systems, sectors and production claims",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Pricing/engagement transparency",
+        "your_site": "No pricing or engagement-model information anywhere (Terms \u00a73 only)",
+        "competitors": "Category SERPs surface fixed-price/fixed-scope and all-in formation offers",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Content depth on AI topics",
+        "your_site": "12 posts at 313\u2013465 words, no cover imagery",
+        "competitors": "Dedicated Austin AI/agent service and guide pages",
+        "winner": "Competitors"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Pricing and engagement models (how engagements are scoped, priced and started)",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "No pricing signal exists sitewide; Austin category competitors publish fixed/fixed-scope framing in SERP snippets",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Verified case-study outcomes (challenge, approach, results where documented)",
+      "gap_type": "Missing proof",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Case studies are the site's only proof asset and currently run ~126 words with no outcome section",
+      "recommended_format": "Case study",
+      "priority": "High",
+      "effort": "High"
+    },
+    {
+      "topic": "AI agent use-case pages by industry (support, operations, internal knowledge)",
+      "gap_type": "Missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Blog posts name healthcare/fintech/support scenarios but no dedicated landing pages exist; competitors field Austin AI-agent pages",
+      "recommended_format": "Guide",
+      "priority": "Medium",
+      "effort": "High"
+    },
+    {
+      "topic": "Austin local proof hub (service-area clarity, community/partner presence, reviews where real)",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Austin subpages rank on claims alone \u2014 no address/GBP/reviews signals, while a local competitor publishes a street address",
+      "recommended_format": "Guide",
+      "priority": "Medium",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Texas LLC formation cost breakdown (state fee vs total cost of setup)",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "The Texas guide covers franchise tax precisely but never answers the formation-fee question searchers ask; formation competitors lead with all-in prices",
+      "recommended_format": "Comparison table",
+      "priority": "Medium",
+      "effort": "Low"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Server-rendered content, permissive robots, and a passing llms.txt/llms-full.txt make the site agent-readable today; entity ambiguity (crowded 'Corvix' name, borrowed vercel.app host, no sameAs) and absent category-query citations are the blockers. Lighthouse Agentic Browsing fraction was not measurable in this environment (local Chrome launch failed; no PSI key).",
+    "score": 62,
+    "citability_score": 55,
+    "agentic_fraction": "unavailable \u2014 local Lighthouse Chrome launch failed and no PSI API key configured",
+    "llms_txt": "Present (200, Lighthouse pass; two info-level format notes)",
+    "crawlers": {
+      "GPTBot": "Allowed via * (no named group)",
+      "ClaudeBot": "Allowed via * (no named group)",
+      "Googlebot": "Allowed via * (no named group)",
+      "PerplexityBot": "Allowed via * (no named group)",
+      "Content-Signal": "Not declared (draft in fixes/03)"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-09",
+    "recheck_date": "2027-01-08",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Point-in-time directional snapshot; LLM answers vary by model, session, and location. WebSearch proxy \u2014 not a live assistant scrape.",
+    "queries": [
+      {
+        "query": "Corvix software development agency Austin",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "corvix-pi.vercel.app",
+          "corvix.co",
+          "corvix.tech",
+          "linkedin.com/company/crovixlabs"
+        ],
+        "factual_errors": "Name collision: results intermix at least five unrelated same-name entities (corvix.co Colombia, corvix.tech, corvix.ca, Corvx, Cvorix)."
+      },
+      {
+        "query": "Corvix alibuildswebsites agency",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "corvix-pi.vercel.app/privacy",
+          "linkedin.com/company/crovixlabs",
+          "linkedin.com/in/alibuildswebsites"
+        ],
+        "factual_errors": "LinkedIn company appears as 'Crovix Labs' (slug crovixlabs) while its snippet carries this site's email/website \u2014 ownership/name consistency unconfirmed."
+      },
+      {
+        "query": "best software development agency Austin Texas AI agents",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "concettolabs.com",
+          "codestreaks.com",
+          "lonestarcoders.com",
+          "clarigoinfotech.com"
+        ],
+        "factual_errors": "None observed (site simply absent)."
+      },
+      {
+        "query": "AI agent development agency Austin TX custom LLM RAG",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "codestreaks.com",
+          "lonestarcoders.com",
+          "akveo.com",
+          "heu.ai"
+        ],
+        "factual_errors": "None observed (site simply absent)."
+      },
+      {
+        "query": "hire web development agency Austin Texas Next.js React startup",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "northrosetechnologies.com",
+          "aplinode.com",
+          "desss.com",
+          "orphinx.com"
+        ],
+        "factual_errors": "None observed (site simply absent)."
+      },
+      {
+        "query": "Texas LLC formation service Austin EIN non-resident founders",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "ucbsolutions.com",
+          "somaniglobal.com",
+          "llcpronto.com",
+          "rightstepgroup.com"
+        ],
+        "factual_errors": "None observed (site simply absent; formation specialists with all-in pricing dominate)."
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "Corvix",
+    "alternate_names": [
+      "Crovix Labs (LinkedIn company slug \u2014 ownership unconfirmed)"
+    ],
+    "profiles": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/alibuildswebsites-ux",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Stale",
+        "notes": "Org handle matches the repo remote (alibuildswebsites-ux/corvix) and README ecosystem table; still says to confirm the org profile links the owned domain once migrated."
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://linkedin.com/company/crovixlabs",
+        "links_to_site": true,
+        "name_match": "Mismatch",
+        "facts_status": "Contradicts site",
+        "notes": "Snippet shows this site's email and corvix-pi.vercel.app URL under the name/slug 'Crovix Labs' \u2014 owner must confirm ownership and align the display name to Corvix, or disown it (fixes/05)."
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://linkedin.com/in/alibuildswebsites",
+        "links_to_site": false,
+        "name_match": "Exact",
+        "facts_status": "Aligned",
+        "notes": "Founder profile (Corvix, from Apr 2026 per snippet). The person is never named on the website itself \u2014 an E-E-A-T gap, not a contradiction."
+      },
+      {
+        "platform": "Directory",
+        "url": "https://corvix.co",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Contradicts site",
+        "notes": "Unrelated Colombian software firm using the exact name Corvix \u2014 collision, not a profile of this business."
+      },
+      {
+        "platform": "Directory",
+        "url": "https://corvix.ca",
+        "links_to_site": false,
+        "name_match": "Mismatch",
+        "facts_status": "Contradicts site",
+        "notes": "Unrelated Canadian web studio using the exact name Corvix \u2014 collision."
+      }
+    ],
+    "fact_contradictions": [
+      "'Corvix' name shared with corvix.co (Colombia), corvix.ca (Canada), corvix.tech and a ThemeForest theme \u2014 entity resolution currently depends on the vercel.app subdomain alone",
+      "Positioning alternates between 'Austin-based' (About metadata, llms.txt) and 'remote-first \u2026 serving Austin' (root layout, Austin hub) with no address/phone anywhere to anchor either claim",
+      "LinkedIn company slug 'crovixlabs' carries this site's email/website under a different company name (ownership unconfirmed)"
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: legal entity name and whether 'Crovix Labs' (LinkedIn) is the same business",
+      "TO CONFIRM: founder/principal names, titles and credentials for bios and Person schema",
+      "TO CONFIRM: dedicated logo image file (schema currently forced the apple-touch icon)",
+      "TO CONFIRM: street address or service-area declaration, phone, opening hours \u2014 none published today, all omitted from schema",
+      "TO CONFIRM: any ratings, review counts, client counts or outcome metrics",
+      "TO CONFIRM: pricing/timeline ranges and Content-Signal ai-train policy"
+    ],
+    "files": [
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "Organization / WebSite entity graph",
+        "target": "Root layout <head>",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "02-service-schema.jsonld",
+        "type": "jsonld",
+        "title": "Service + BreadcrumbList pattern",
+        "target": "Service/Austin/blog/case templates",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03-robots-or-llms.txt",
+        "type": "txt",
+        "title": "robots.txt with Content-Signal (agentic_fix draft)",
+        "target": "/robots.txt (app/robots.ts output)",
+        "impact": "Low",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Proposed titles/descriptions for short metadata",
+        "target": "Per-page metadata objects",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "Answer-block copy + off-site profile steps",
+        "target": "Homepage/About copy; LinkedIn/GitHub/GBP profiles",
+        "impact": "High",
+        "effort": "Medium",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "README.md",
+        "type": "md",
+        "title": "Fix-kit deployment checklist",
+        "target": "fixes/",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "data_source": "unavailable",
+      "tier": 0,
+      "note": "No Moz/Bing credentials configured (backlinks_auth.py Tier 0); Common Crawl cache empty for this host. No referring-domain or anchor claims are made. Internal linking is strong (footer mesh, 0 orphans)."
+    },
+    "sxo": {
+      "summary": "Page types match intent, but the homepage splits focus across three offers and three CTAs, Austin subpages hang off a single hub inlink each, and transactional pages carry no pricing/engagement expectations.",
+      "austin_subpage_inlinks": 1,
+      "blog_post_inlinks_median": 5
+    },
+    "visual_mobile": {
+      "mobile_horizontal_scroll": false,
+      "touch_targets_ok": true,
+      "base_font_px": 16,
+      "sandbox": false,
+      "note": "Chromium rendered without sandbox because the audit host runs as root (tool warning) \u2014 environment caveat, not a site defect. Desktop/mobile ATF screenshots in screenshots/."
+    }
+  },
+  "limitations": [
+    "No Google Search Console, GA4, CrUX or PageSpeed API credentials configured \u2014 no traffic, query, indexation or field-CWV data; rankings/volumes are unmeasured (strict nulls).",
+    "Local Lighthouse (Lighthouse 13.5.0 via lighthouse_agentic.py --local) failed to launch Chrome in this environment; Agentic Browsing fraction and lab CWV scores are unavailable, not estimated.",
+    "Crawl target was the live production site (2026-12-09); the working tree at audit time also builds clean (46 static routes) but contains uncommitted changes, so code references describe the on-disk project that the deployed build was taken from.",
+    "Competitor and assistant-visibility evidence is WebSearch-proxy only (2026-12-09 snippets), not live SERP/assistant scraping; no DataForSEO/Ahrefs data.",
+    "No Moz/Bing backlink credentials; Common Crawl graph returned no usable data for this *.vercel.app host.",
+    "Chromium screenshots/rendering ran without the browser sandbox (audit host is root) \u2014 results are valid page captures, flagged once here per the skill's security note."
+  ],
+  "recheck": {
+    "target_date": "2027-01-08",
+    "checks": [
+      "Re-run the 6 assistant-visibility queries (Search & Entity Grounding Check) and compare domain citations",
+      "Re-crawl (crawl_site.py): 0 broken links, word-count floors per template, og:image/og:url completeness on all sitemap URLs",
+      "Rich Results Test: homepage entity graph, one Service, one Article",
+      "transport_check.py on the owned domain (TLS, redirects, HSTS)",
+      "If GSC/CrUX connected: p75 LCP/INP/CLS for homepage, service template, and one post vs 75/90 thresholds",
+      "sitemap_discovery.py: lastmod coverage and 0 duplicates/invalid locs",
+      "agentic_check.py: Content-Signal pass, llms.txt format notes cleared"
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Owned-domain migration decision + NEXT_PUBLIC_SITE_URL switch with 301s from corvix-pi.vercel.app",
+          "og:image/og:url defaults across every template (33 URLs)",
+          "Apply fixes/04 short-title/description proposals",
+          "Publish entity graph (fixes/01) and BreadcrumbList pattern (fixes/02)",
+          "Truthful sitemap lastModified for static/service/Austin/case routes"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Expand all 5 case studies to 600\u2013900 words with verified scope/evidence",
+          "Deepen top-3 blog posts to 1,200+ words with Sources sections",
+          "Named author/reviewer bios + About people section (owner-confirmed facts)",
+          "Per-post OG/cover images; Article image/dateModified/publisher logo",
+          "Service schema enrichment from data/services.ts; FAQPage mirrors on Austin pages",
+          "Connect GSC + CrUX on the owned domain; record field CWV baseline"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Weeks 4-8",
+        "items": [
+          "Pricing/engagement expectations block (owner-confirmed ranges only)",
+          "Austin local-proof pass within Google GBP rules (no invented address)",
+          "AI use-case landing pages by industry",
+          "Texas LLC cost-breakdown section in the formation guide",
+          "Internal-link pass: homepage/services/blog Austin content \u2192 each Austin subpage (currently 1 inlink each)"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "30-day recheck (2027-01-08) per protocol",
+          "Quarterly refresh pass for legal/framework posts (dateModified discipline)",
+          "Bundle/CSS prune measured against CWV lab+field",
+          "Earn third-party entity mentions; keep LinkedIn/GitHub/domain consistent"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  },
+  "psi": {},
+  "crux": {},
+  "crux_history": {},
+  "gsc": {},
+  "inspection": {}
+}

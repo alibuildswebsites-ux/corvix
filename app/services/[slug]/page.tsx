@@ -2,16 +2,28 @@ import { services } from "@/data/services";
 import { blogPosts, type BlogPost } from "@/data/blogs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Bot, Building2, Check, ChevronRight, Globe, Smartphone, Zap, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import PageHeader from "@/components/PageHeader";
+import { ArrowUpRight, Bot, Building2, Check, Gauge, Globe, Plus, Smartphone, Workflow, Zap, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const AUSTIN_SERVICE_LINKS: Record<string, string> = {
+  "web-development": "/locations/austin-tx/web-development",
+  "mobile-development": "/locations/austin-tx/mobile-app-development",
+  "ai-integrations": "/locations/austin-tx/ai-development",
+  "business-setup": "/locations/austin-tx/business-setup",
+};
 
 const ICONS: Record<string, LucideIcon> = {
   Globe,
   Smartphone,
   Bot,
   Building2,
+  Workflow,
+  Gauge,
 };
 
 // Keyword terms used to relate a service to relevant blog posts.
@@ -40,6 +52,8 @@ const SERVICE_TERMS: Record<string, string[]> = {
     "orchestration",
     "knowledge",
   ],
+  "business-automation": ["automation", "workflow", "crm", "api", "lead", "integration", "webhook"],
+  "growth-infrastructure": ["seo", "performance", "analytics", "cloud", "hosting", "maintenance", "core web vitals"],
   "business-setup": [
     "llc",
     "ein",
@@ -109,108 +123,95 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const Icon = ICONS[service.iconName] ?? Zap;
+  const relatedPosts = getRelatedPosts(service.slug, 3);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": service.title,
-    "description": service.description,
-    "provider": {
-      "@type": "Organization",
-      "name": "Corvix",
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Technical Stack",
-      "itemListElement": service.details.map((detail) => ({
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": detail,
-        },
-      })),
-    },
+    "@id": `${SITE_URL}/services/${service.slug}/#service`,
+    name: service.title,
+    description: service.description,
+    url: `${SITE_URL}/services/${service.slug}`,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Austin, Texas", "United States"],
+    serviceType: service.details,
   };
 
   return (
-    <div className="w-full max-w-[1000px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 pt-40 md:pt-48 pb-20 md:pb-32">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+    <div className="page-shell service-detail-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <PageHeader
+        eyebrow={service.tagline}
+        title={service.title}
+        description={service.description}
+        breadcrumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        actions={<Link href="/contact" className="primary-button">Discuss this service <ArrowUpRight size={14} aria-hidden="true" /></Link>}
       />
-      <Link
-        href="/services"
-        className="inline-flex items-center gap-2 text-corvix-muted hover:text-corvix-accent text-sm font-medium mb-12 transition-colors duration-200 cursor-pointer"
-      >
-        <ArrowLeft size={16} /> All Services
-      </Link>
 
-      <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-corvix-surface mb-8">
-        <Icon size={24} className="text-corvix-accent" />
+      <figure className="article-cover" data-reveal>
+        <Image src={`/services/${service.slug}/opengraph-image`} alt={`${service.title} — Corvix service`} width={1200} height={630} priority sizes="(max-width: 900px) 100vw, 960px" />
+      </figure>
+
+      <div className="service-detail-overview">
+        <div className="service-detail-intro" data-reveal>
+          <p className="eyebrow">How we approach it</p>
+          <span className="service-detail-tag"><Icon size={15} aria-hidden="true" /> {service.slug.replaceAll("-", " ")}</span>
+          <h2>{service.overviewHeading}</h2>
+          <p>{service.overview}</p>
+          <ul className="service-outcomes">{service.outcomes.map((outcome) => <li key={outcome}><Check size={14} aria-hidden="true" /> {outcome}</li>)}</ul>
+          <Link href="/contact" className="section-link">Talk through your requirements <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        </div>
+
+        <div className="service-deliverables" data-reveal>
+          <h2>What&apos;s included</h2>
+          <ol>
+            {service.details.map((detail, index) => (
+              <li key={detail}>
+                <span>0{index + 1}</span>
+                <p>{detail}</p>
+                <Check size={15} aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      <h1 className="font-display font-extrabold text-[clamp(2.5rem,7vw,5rem)] leading-[0.95] tracking-tight text-corvix-text mb-4">
-        {service.title}
-      </h1>
-      <p className="text-corvix-accent text-lg font-semibold mb-8">
-        {service.tagline}
-      </p>
-      <p className="text-corvix-muted text-xl leading-relaxed mb-16 max-w-2xl">
-        {service.description}
-      </p>
+      <section className="service-detail-cta" data-reveal>
+        <h2>Have a project involving {service.title}?</h2>
+        <Link href="/contact" className="primary-button">Start a conversation <ArrowUpRight size={14} aria-hidden="true" /></Link>
+      </section>
 
-      <h2 className="font-display font-bold text-2xl text-corvix-text mb-8">
-        What&apos;s included
-      </h2>
-      <ul className="space-y-4 mb-20">
-        {service.details.map((detail) => (
-          <li key={detail} className="flex items-start gap-3">
-            <div className="w-5 h-5 flex items-center justify-center rounded-full bg-corvix-accent/10 mt-0.5 shrink-0">
-              <Check size={12} className="text-corvix-accent" />
-            </div>
-            <span className="text-corvix-muted leading-relaxed">{detail}</span>
-          </li>
-        ))}
-      </ul>
+      <section className="service-detail-faq" aria-labelledby="service-faq-heading">
+        <div data-reveal><p className="eyebrow">Before we begin</p><h2 id="service-faq-heading">A few things to know.</h2></div>
+        <div className="service-faq-list" data-reveal-stagger="0.08">
+          <details data-reveal><summary><span>How is pricing handled?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Pricing, payment terms, timelines, and deliverables are set out in a written proposal or statement of work accepted before work begins — submitting an inquiry does not create any obligation.</p></details>
+          <details data-reveal><summary><span>How do we get started?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Share your goals, current setup and what you need help with through the contact form. We will review the brief and discuss a practical scope and next steps.</p></details>
+          <details data-reveal><summary><span>Can this service be tailored to an existing product or workflow?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Yes. We can discuss a new build, an improvement to an existing system or an integration with tools your team already uses. The right scope depends on your requirements and technical environment.</p></details>
+          <details data-reveal><summary><span>What happens after delivery?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>We can discuss maintenance, support and future improvements as part of the project scope, based on the needs of your product or team.</p></details>
+        </div>
+      </section>
 
-      <div className="bg-corvix-surface border border-corvix-surface rounded-2xl p-10 text-center mb-12">
-        <h3 className="font-display font-bold text-2xl text-corvix-text mb-3">
-          Ready to get started?
-        </h3>
-        <p className="text-corvix-muted mb-8">
-          Tell us about your project. We&apos;ll respond within 24 hours.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 bg-corvix-accent hover:bg-corvix-accent-hover text-black font-semibold px-8 py-4 rounded-xl transition-colors duration-200 cursor-pointer"
-        >
-          Start a Project
-        </Link>
-      </div>
+      <section className="service-detail-cta" data-reveal>
+        <h2>Working with Corvix in Austin?</h2>
+        <p>See how {service.title.toLowerCase()} applies specifically to Austin teams, founders, and businesses.</p>
+        <Link href={AUSTIN_SERVICE_LINKS[service.slug] ?? "/locations/austin-tx"} className="primary-button">Explore Austin services <ArrowUpRight size={14} aria-hidden="true" /></Link>
+      </section>
 
-      {/* Technical Insight | Related Reading */}
-      <div className="border-t border-white/5 pt-12">
-        <h3 className="text-white font-bold text-lg mb-6">Technical Insight</h3>
-        <div className="flex flex-col gap-4">
-          {getRelatedPosts(service.slug, 3).map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group flex items-start justify-between gap-4 p-5 rounded-2xl bg-white/[0.03] border border-[rgba(255,255,255,0.08)] hover:border-corvix-accent/30 transition-colors cursor-pointer"
-            >
-              <div className="min-w-0">
-                <p className="text-corvix-accent text-xs font-bold uppercase tracking-wider mb-2">
-                  {post.category}
-                </p>
-                <p className="text-corvix-text font-semibold group-hover:text-white transition-colors duration-200">
-                  {post.title}
-                </p>
-              </div>
-              <ChevronRight size={16} className="text-corvix-muted mt-1 shrink-0 group-hover:translate-x-1 transition-transform" />
+      <section className="service-detail-related">
+        <p className="eyebrow">Further reading</p>
+        <div className="home-section-intro" data-reveal>
+          <h2 className="section-title">Technical insight</h2>
+          <Link href="/blog" className="section-link">All articles <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        </div>
+        <div className="service-detail-related-grid" data-reveal-stagger="0.07">
+          {relatedPosts.map((post) => (
+            <Link data-reveal key={post.slug} href={`/blog/${post.slug}`}>
+              <span>{post.category}</span>
+              <strong>{post.title}</strong>
             </Link>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

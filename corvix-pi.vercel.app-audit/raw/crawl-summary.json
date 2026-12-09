@@ -1,0 +1,1204 @@
+{
+  "meta": {
+    "start_url": "https://corvix-pi.vercel.app/",
+    "canonical_host": "corvix-pi.vercel.app",
+    "pages_crawled": 41,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 40,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 41
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [
+      {
+        "h1": "Blog",
+        "urls": [
+          "https://corvix-pi.vercel.app/blog",
+          "https://corvix-pi.vercel.app/blog/page/2"
+        ]
+      }
+    ],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "https://corvix-pi.vercel.app/blog",
+      "https://corvix-pi.vercel.app/blog/category/ai",
+      "https://corvix-pi.vercel.app/blog/category/business",
+      "https://corvix-pi.vercel.app/blog/category/engineering",
+      "https://corvix-pi.vercel.app/blog/page/2",
+      "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+      "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+      "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+      "https://corvix-pi.vercel.app/case-studies/maham-ali",
+      "https://corvix-pi.vercel.app/case-studies/tabs-manager",
+      "https://corvix-pi.vercel.app/contact",
+      "https://corvix-pi.vercel.app/disclaimer",
+      "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+      "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+      "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+      "https://corvix-pi.vercel.app/portfolio",
+      "https://corvix-pi.vercel.app/services",
+      "https://corvix-pi.vercel.app/services/business-automation",
+      "https://corvix-pi.vercel.app/services/mobile-development"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://corvix-pi.vercel.app/",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/about",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/case-studies/maham-ali",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/case-studies/tabs-manager",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/contact",
+        "inlinks": 40
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/disclaimer",
+        "inlinks": 40
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://corvix-pi.vercel.app/blog/page/2",
+        "inlinks": 1
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "inlinks": 1
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+        "inlinks": 1
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+        "inlinks": 5
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders",
+        "inlinks": 5
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "inlinks": 5
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "inlinks": 5
+      },
+      {
+        "url": "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+        "inlinks": 6
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://corvix-pi.vercel.app/",
+      "final_url": "https://corvix-pi.vercel.app/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Corvix | Software Development & AI Engineering Agency",
+      "title_len": 53,
+      "meta_description": "Remote-first software development, mobile apps, AI agents and business setup support for Austin teams and businesses beyond.",
+      "desc_len": 124,
+      "h1": [
+        "We build softwarethat scales."
+      ],
+      "h1_count": 1,
+      "word_count": 540,
+      "canonical": "https://corvix-pi.vercel.app",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 2,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/about",
+      "final_url": "https://corvix-pi.vercel.app/about",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "About | Austin Software & AI Engineering Agency | Corvix",
+      "title_len": 56,
+      "meta_description": "Learn about Corvix, an Austin-based software development and AI engineering agency serving startups, founders, and growing businesses.",
+      "desc_len": 134,
+      "h1": [
+        "About Corvix"
+      ],
+      "h1_count": 1,
+      "word_count": 324,
+      "canonical": "https://corvix-pi.vercel.app/about",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog",
+      "final_url": "https://corvix-pi.vercel.app/blog",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Engineering, AI & Business Insights | Corvix",
+      "title_len": 44,
+      "meta_description": "Practical guides on software engineering, AI agents, web performance, mobile development, and U.S. business setup from the Corvix team.",
+      "desc_len": 135,
+      "h1": [
+        "Blog"
+      ],
+      "h1_count": 1,
+      "word_count": 296,
+      "canonical": "https://corvix-pi.vercel.app/blog",
+      "inlinks": 40,
+      "outlinks": 31,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+      "final_url": "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "React 19 Production Guide | Corvix",
+      "title_len": 34,
+      "meta_description": "Deep dive into React 19 and Next.js 15 architecture. Technical breakdown of component design, hooks, and production performance patterns.",
+      "desc_len": 137,
+      "h1": [
+        "The Anatomy of a Production-Ready React 19 App"
+      ],
+      "h1_count": 1,
+      "word_count": 337,
+      "canonical": "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+      "inlinks": 5,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "final_url": "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Austin Tech Stack | Next.js 16 & RAG | Corvix",
+      "title_len": 45,
+      "meta_description": "Technical guide for Austin startups on Next.js 16 Cache Components, optional partial prerendering and private RAG vector pipelines.",
+      "desc_len": 131,
+      "h1": [
+        "The Austin Tech Stack: Why Series A Founders Choose Next.js 16 & Custom RAG"
+      ],
+      "h1_count": 1,
+      "word_count": 418,
+      "canonical": "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "inlinks": 6,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "final_url": "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Autonomous Agents vs Chatbots | AI Architecture | Corvix",
+      "title_len": 56,
+      "meta_description": "Technical comparison of passive chatbots and autonomous agentic systems. Learn about task planning, tool usage, and AI reasoning.",
+      "desc_len": 129,
+      "h1": [
+        "Autonomous Agents vs. Chatbots: The Architectural Shift"
+      ],
+      "h1_count": 1,
+      "word_count": 313,
+      "canonical": "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "inlinks": 6,
+      "outlinks": 24,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/category/ai",
+      "final_url": "https://corvix-pi.vercel.app/blog/category/ai",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "AI articles | Corvix",
+      "title_len": 20,
+      "meta_description": "Practical articles on AI agents, RAG, model evaluation, chatbot integrations and private knowledge systems for business workflows.",
+      "desc_len": 130,
+      "h1": [
+        "AI"
+      ],
+      "h1_count": 1,
+      "word_count": 97,
+      "canonical": "https://corvix-pi.vercel.app/blog/category/ai",
+      "inlinks": 7,
+      "outlinks": 26,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/category/business",
+      "final_url": "https://corvix-pi.vercel.app/blog/category/business",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Business articles | Corvix",
+      "title_len": 26,
+      "meta_description": "Guides for founders on U.S. company formation, EIN processes, governance documents, banking preparation and the practical work of running a business.",
+      "desc_len": 149,
+      "h1": [
+        "Business"
+      ],
+      "h1_count": 1,
+      "word_count": 153,
+      "canonical": "https://corvix-pi.vercel.app/blog/category/business",
+      "inlinks": 8,
+      "outlinks": 27,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/category/engineering",
+      "final_url": "https://corvix-pi.vercel.app/blog/category/engineering",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Engineering articles | Corvix",
+      "title_len": 29,
+      "meta_description": "Software engineering guides on application architecture, React and Next.js, production reliability, web performance and maintainable products.",
+      "desc_len": 142,
+      "h1": [
+        "Engineering"
+      ],
+      "h1_count": 1,
+      "word_count": 192,
+      "canonical": "https://corvix-pi.vercel.app/blog/category/engineering",
+      "inlinks": 9,
+      "outlinks": 28,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+      "final_url": "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "US EIN Guide for Non-Resident Founders | Corvix",
+      "title_len": 47,
+      "meta_description": "Essential roadmap for non-residents obtaining a US EIN. Technical guide on SS-4 forms, IRS compliance, and banking readiness.",
+      "desc_len": 125,
+      "h1": [
+        "The EIN Roadmap: Navigating US Business Compliance as a Non-Resident"
+      ],
+      "h1_count": 1,
+      "word_count": 414,
+      "canonical": "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+      "inlinks": 7,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders",
+      "final_url": "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Wyoming LLC Guide for Tech Founders | Corvix",
+      "title_len": 44,
+      "meta_description": "A technical analysis of Wyoming LLC formation for international startups. Learn about legal scalability, privacy, and EIN compliance for global ventures.",
+      "desc_len": 153,
+      "h1": [
+        "The Engineering Logic Behind Wyoming LLCs for Global Founders"
+      ],
+      "h1_count": 1,
+      "word_count": 423,
+      "canonical": "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders",
+      "inlinks": 5,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/miami-fintech-performance-engineering",
+      "final_url": "https://corvix-pi.vercel.app/blog/miami-fintech-performance-engineering",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Fintech Performance Engineering in Miami | Corvix",
+      "title_len": 49,
+      "meta_description": "How fintech teams can measure web performance, reduce transaction latency and design reliable financial interfaces.",
+      "desc_len": 115,
+      "h1": [
+        "Miami\u2019s Fintech Evolution: Why Performance Engineering is the Competitive Edge"
+      ],
+      "h1_count": 1,
+      "word_count": 390,
+      "canonical": "https://corvix-pi.vercel.app/blog/miami-fintech-performance-engineering",
+      "inlinks": 7,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "final_url": "https://corvix-pi.vercel.app/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Scaling Startup Architecture | MVP to Series A | Corvix",
+      "title_len": 55,
+      "meta_description": "Engineering roadmap for startups. Learn how to balance speed and technical debt during the transition from MVP to a scaled product.",
+      "desc_len": 131,
+      "h1": [
+        "From MVP to Series A: Engineering for the Scaling Lifecycle"
+      ],
+      "h1_count": 1,
+      "word_count": 369,
+      "canonical": "https://corvix-pi.vercel.app/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "inlinks": 6,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale",
+      "final_url": "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Next.js 15 Enterprise Production Guide | Corvix",
+      "title_len": 47,
+      "meta_description": "A version-specific guide to Next.js 15, React 19, rendering choices, server actions and production architecture.",
+      "desc_len": 112,
+      "h1": [
+        "Next.js 15 in Production: A Version-Specific Enterprise Guide"
+      ],
+      "h1_count": 1,
+      "word_count": 390,
+      "canonical": "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale",
+      "inlinks": 7,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/page/2",
+      "final_url": "https://corvix-pi.vercel.app/blog/page/2",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Blog archive \u2014 Page 2 | Corvix",
+      "title_len": 30,
+      "meta_description": "Browse additional Corvix articles on software engineering, applied AI, founder operations and U.S. business setup.",
+      "desc_len": 114,
+      "h1": [
+        "Blog"
+      ],
+      "h1_count": 1,
+      "word_count": 200,
+      "canonical": "https://corvix-pi.vercel.app/blog/page/2",
+      "inlinks": 1,
+      "outlinks": 30,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+      "final_url": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Secure RAG Architecture Guide | Enterprise AI | Corvix",
+      "title_len": 54,
+      "meta_description": "Learn how to build secure RAG pipelines for AI agents. Technical breakdown of vector databases, embedding models, and data sovereignty.",
+      "desc_len": 135,
+      "h1": [
+        "RAG Architectures: Implementing Secure Knowledge Bases"
+      ],
+      "h1_count": 1,
+      "word_count": 313,
+      "canonical": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+      "inlinks": 7,
+      "outlinks": 24,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+      "final_url": "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "AI Agent Development in Austin | Scaling Guide | Corvix",
+      "title_len": 55,
+      "meta_description": "Professional AI agent development in Austin. Technical guide on RAG pipelines, LLM orchestration, and workflow automation for scaling tech companies.",
+      "desc_len": 149,
+      "h1": [
+        "Scaling AI Agents: A Technical Blueprint for Austin Tech Hubs"
+      ],
+      "h1_count": 1,
+      "word_count": 330,
+      "canonical": "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+      "inlinks": 5,
+      "outlinks": 24,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+      "final_url": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Texas LLC Formation in Austin | Founder Guide | Corvix",
+      "title_len": 54,
+      "meta_description": "A Texas LLC guide covering state formation, EIN applications, franchise-tax thresholds and ongoing information-report requirements.",
+      "desc_len": 131,
+      "h1": [
+        "Forming a Texas LLC in Austin: Legal Costs, Franchise Tax, and Non-Resident Strategy"
+      ],
+      "h1_count": 1,
+      "word_count": 465,
+      "canonical": "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+      "inlinks": 5,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls",
+      "final_url": "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Zero-Shift UI Design | Core Web Vitals Optimization | Corvix",
+      "title_len": 60,
+      "meta_description": "Technical guide on eliminating layout shifts in animation-heavy websites. Learn about GSAP positioning and WebGL integration for perfect CLS.",
+      "desc_len": 141,
+      "h1": [
+        "Zero-Shift UI: Managing Layout Stability in High-Animation Sites"
+      ],
+      "h1_count": 1,
+      "word_count": 337,
+      "canonical": "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls",
+      "inlinks": 7,
+      "outlinks": 25,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+      "final_url": "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Jailbreak Detection Analysis | Corvix",
+      "title_len": 37,
+      "meta_description": "An interactive NLP report evaluating a TF-IDF and Logistic Regression classifier for distinguishing jailbreak prompts from benign text.",
+      "desc_len": 135,
+      "h1": [
+        "Jailbreak Detection Analysis"
+      ],
+      "h1_count": 1,
+      "word_count": 123,
+      "canonical": "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CreativeWork",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+      "final_url": "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Real Estate Website & Property Platform | Corvix",
+      "title_len": 48,
+      "meta_description": "A real-estate brokerage website for Texas and Gulf Coast markets, with property discovery and pathways for buyers, sellers and investors.",
+      "desc_len": 137,
+      "h1": [
+        "Real Estate Website & Property Platform"
+      ],
+      "h1_count": 1,
+      "word_count": 130,
+      "canonical": "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CreativeWork",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+      "final_url": "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Commercial Roofing Website | Corvix",
+      "title_len": 35,
+      "meta_description": "A commercial roofing website presenting installation, repairs, restoration, metal roof systems and asset-management services across the Great Lakes region.",
+      "desc_len": 155,
+      "h1": [
+        "Commercial Roofing Website"
+      ],
+      "h1_count": 1,
+      "word_count": 123,
+      "canonical": "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CreativeWork",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/case-studies/maham-ali",
+      "final_url": "https://corvix-pi.vercel.app/case-studies/maham-ali",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Clinical Nutrition Practice Website | Corvix",
+      "title_len": 44,
+      "meta_description": "A clinical nutrition practice website for medical nutrition therapy, diet planning and public-health nutrition support in Pakistan.",
+      "desc_len": 131,
+      "h1": [
+        "Clinical Nutrition Practice Website"
+      ],
+      "h1_count": 1,
+      "word_count": 130,
+      "canonical": "https://corvix-pi.vercel.app/case-studies/maham-ali",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CreativeWork",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/case-studies/tabs-manager",
+      "final_url": "https://corvix-pi.vercel.app/case-studies/tabs-manager",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Financial Consulting Website | Corvix",
+      "title_len": 37,
+      "meta_description": "A financial consulting website for construction, real estate and startups, presenting accounting, tax strategy, fractional CFO and advisory services.",
+      "desc_len": 149,
+      "h1": [
+        "Financial Consulting Website"
+      ],
+      "h1_count": 1,
+      "word_count": 126,
+      "canonical": "https://corvix-pi.vercel.app/case-studies/tabs-manager",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 1,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "CreativeWork",
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/contact",
+      "final_url": "https://corvix-pi.vercel.app/contact",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Contact | Austin Software & AI Development | Corvix",
+      "title_len": 51,
+      "meta_description": "Talk to Corvix about your software, AI, mobile, or business setup project. Our Austin-based team responds within 24 hours on business days.",
+      "desc_len": 139,
+      "h1": [
+        "Get in Touch"
+      ],
+      "h1_count": 1,
+      "word_count": 83,
+      "canonical": "https://corvix-pi.vercel.app/contact",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/disclaimer",
+      "final_url": "https://corvix-pi.vercel.app/disclaimer",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Disclaimer | Corvix",
+      "title_len": 19,
+      "meta_description": "Important disclaimers about Corvix website content, AI systems, software services, and business setup assistance.",
+      "desc_len": 113,
+      "h1": [
+        "Disclaimer"
+      ],
+      "h1_count": 1,
+      "word_count": 246,
+      "canonical": "https://corvix-pi.vercel.app/disclaimer",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/locations/austin-tx",
+      "final_url": "https://corvix-pi.vercel.app/locations/austin-tx",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Software Development & AI Agency Austin, TX | Corvix",
+      "title_len": 52,
+      "meta_description": "Remote-first web, mobile and AI engineering plus Texas business setup support for Austin founders and growing teams.",
+      "desc_len": 116,
+      "h1": [
+        "Custom Software Development & AI Agency in Austin, TX"
+      ],
+      "h1_count": 1,
+      "word_count": 423,
+      "canonical": "https://corvix-pi.vercel.app/locations/austin-tx",
+      "inlinks": 40,
+      "outlinks": 24,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+      "final_url": "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "AI Agent & Custom LLM Development Austin, TX | Corvix",
+      "title_len": 53,
+      "meta_description": "AI agents, RAG systems and model integrations for Austin teams, designed around approved data, permissions and human oversight.",
+      "desc_len": 127,
+      "h1": [
+        "AI Agent & Custom LLM Engineering in Austin, TX"
+      ],
+      "h1_count": 1,
+      "word_count": 232,
+      "canonical": "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+      "inlinks": 1,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+      "final_url": "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Texas Business Setup & LLC Support in Austin, TX | Corvix",
+      "title_len": 57,
+      "meta_description": "Administrative Texas business setup support for Austin founders, including filing coordination, EIN assistance and business records.",
+      "desc_len": 132,
+      "h1": [
+        "Texas Business Setup & LLC Formation in Austin, TX"
+      ],
+      "h1_count": 1,
+      "word_count": 327,
+      "canonical": "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+      "inlinks": 1,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+      "final_url": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Mobile App Development Austin, TX | React Native | Corvix",
+      "title_len": 57,
+      "meta_description": "iOS and Android app design and development for Austin founders, with platform-aware interfaces and reliable integrations.",
+      "desc_len": 121,
+      "h1": [
+        "Mobile App Development Agency in Austin, TX"
+      ],
+      "h1_count": 1,
+      "word_count": 164,
+      "canonical": "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+      "inlinks": 1,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+      "final_url": "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Web Development Agency Austin, TX | Next.js & React | Corvix",
+      "title_len": 60,
+      "meta_description": "Custom Next.js and React websites and web applications for Austin startups, product teams and growing businesses.",
+      "desc_len": 113,
+      "h1": [
+        "Custom Web Development Agency in Austin, TX"
+      ],
+      "h1_count": 1,
+      "word_count": 211,
+      "canonical": "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+      "inlinks": 1,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/portfolio",
+      "final_url": "https://corvix-pi.vercel.app/portfolio",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Software, AI & Mobile Development Portfolio | Corvix",
+      "title_len": 52,
+      "meta_description": "Explore Corvix projects across web development, mobile apps, AI systems, SaaS products, and digital experiences.",
+      "desc_len": 112,
+      "h1": [
+        "Portfolio"
+      ],
+      "h1_count": 1,
+      "word_count": 265,
+      "canonical": "https://corvix-pi.vercel.app/portfolio",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 5,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/privacy",
+      "final_url": "https://corvix-pi.vercel.app/privacy",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Privacy Policy | Corvix",
+      "title_len": 23,
+      "meta_description": "Privacy Policy for the Corvix website and contact services.",
+      "desc_len": 59,
+      "h1": [
+        "Privacy Policy"
+      ],
+      "h1_count": 1,
+      "word_count": 497,
+      "canonical": "https://corvix-pi.vercel.app/privacy",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services",
+      "final_url": "https://corvix-pi.vercel.app/services",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Digital Product, AI & Business Services | Corvix",
+      "title_len": 48,
+      "meta_description": "Explore Corvix services across web and mobile development, AI agents, business automation, website growth and infrastructure, and business formation.",
+      "desc_len": 149,
+      "h1": [
+        "Services"
+      ],
+      "h1_count": 1,
+      "word_count": 101,
+      "canonical": "https://corvix-pi.vercel.app/services",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/ai-integrations",
+      "final_url": "https://corvix-pi.vercel.app/services/ai-integrations",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "AI Agents & Intelligent Support | Corvix",
+      "title_len": 40,
+      "meta_description": "AI agents, chatbots and knowledge assistants for customer support and internal workflows, designed around data permissions and human oversight.",
+      "desc_len": 143,
+      "h1": [
+        "AI Agents & Intelligent Support"
+      ],
+      "h1_count": 1,
+      "word_count": 319,
+      "canonical": "https://corvix-pi.vercel.app/services/ai-integrations",
+      "inlinks": 40,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/business-automation",
+      "final_url": "https://corvix-pi.vercel.app/services/business-automation",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Business Automation & Integrations | Corvix",
+      "title_len": 43,
+      "meta_description": "Connect CRM platforms, APIs and business tools to automate lead handling, follow-up and internal workflows with visible exception paths.",
+      "desc_len": 136,
+      "h1": [
+        "Business Automation & Integrations"
+      ],
+      "h1_count": 1,
+      "word_count": 283,
+      "canonical": "https://corvix-pi.vercel.app/services/business-automation",
+      "inlinks": 40,
+      "outlinks": 22,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/business-setup",
+      "final_url": "https://corvix-pi.vercel.app/services/business-setup",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Business Formation & Setup | Corvix",
+      "title_len": 35,
+      "meta_description": "U.S. business formation coordination, EIN assistance and documentation support. Legal and tax decisions remain with qualified professionals.",
+      "desc_len": 140,
+      "h1": [
+        "Business Formation & Setup"
+      ],
+      "h1_count": 1,
+      "word_count": 304,
+      "canonical": "https://corvix-pi.vercel.app/services/business-setup",
+      "inlinks": 40,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/growth-infrastructure",
+      "final_url": "https://corvix-pi.vercel.app/services/growth-infrastructure",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Website Growth & Infrastructure | Corvix",
+      "title_len": 40,
+      "meta_description": "Technical SEO, performance improvements, maintenance, analytics and cloud deployment to keep websites and digital products dependable.",
+      "desc_len": 134,
+      "h1": [
+        "Website Growth & Infrastructure"
+      ],
+      "h1_count": 1,
+      "word_count": 303,
+      "canonical": "https://corvix-pi.vercel.app/services/growth-infrastructure",
+      "inlinks": 40,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/mobile-development",
+      "final_url": "https://corvix-pi.vercel.app/services/mobile-development",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Mobile App Development | Corvix",
+      "title_len": 31,
+      "meta_description": "iOS and Android app design and development, with cross-platform implementation, integrations, release support and ongoing maintenance.",
+      "desc_len": 134,
+      "h1": [
+        "Mobile App Development"
+      ],
+      "h1_count": 1,
+      "word_count": 282,
+      "canonical": "https://corvix-pi.vercel.app/services/mobile-development",
+      "inlinks": 40,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/services/web-development",
+      "final_url": "https://corvix-pi.vercel.app/services/web-development",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Web Design & Development | Corvix",
+      "title_len": 33,
+      "meta_description": "Responsive websites, e-commerce stores, CMS builds and custom web applications designed around usability, performance and maintainability.",
+      "desc_len": 138,
+      "h1": [
+        "Web Design & Development"
+      ],
+      "h1_count": 1,
+      "word_count": 319,
+      "canonical": "https://corvix-pi.vercel.app/services/web-development",
+      "inlinks": 40,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService",
+        "Service"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/terms",
+      "final_url": "https://corvix-pi.vercel.app/terms",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Terms & Conditions | Corvix",
+      "title_len": 27,
+      "meta_description": "Terms and Conditions governing use of the Corvix website and its published service information.",
+      "desc_len": 95,
+      "h1": [
+        "Terms & Conditions"
+      ],
+      "h1_count": 1,
+      "word_count": 504,
+      "canonical": "https://corvix-pi.vercel.app/terms",
+      "inlinks": 40,
+      "outlinks": 20,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "ProfessionalService"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

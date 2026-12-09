@@ -1,0 +1,158 @@
+{
+  "url": "https://corvix-pi.vercel.app/",
+  "host": "corvix-pi.vercel.app",
+  "tls": {
+    "host": "corvix-pi.vercel.app",
+    "port": 443,
+    "connected_ip": "216.198.79.195",
+    "verified": true,
+    "verify_error": null,
+    "verify_code": null,
+    "certificate_read": true,
+    "subject": {
+      "common_name": "*.vercel.app",
+      "organization": null
+    },
+    "issuer": {
+      "common_name": "WR1",
+      "organization": "Google Trust Services"
+    },
+    "not_before": "2026-10-31T11:46:10Z",
+    "not_after": "2027-01-29T11:46:09Z",
+    "days_until_expiry": 51,
+    "expired": false,
+    "not_yet_valid": false,
+    "san": [
+      "*.vercel.app"
+    ],
+    "san_count": 1,
+    "covers_host": true,
+    "sibling_host": "www.corvix-pi.vercel.app",
+    "covers_sibling": false,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "cipher_bits": 128
+  },
+  "headers": {
+    "url": "https://corvix-pi.vercel.app/",
+    "status": 200,
+    "https": true,
+    "hsts": {
+      "present": true,
+      "value": "max-age=31536000",
+      "max_age": 31536000,
+      "include_subdomains": false,
+      "preload": false,
+      "meets_preload_requirements": false,
+      "preload_gaps": [
+        "includeSubDomains is missing.",
+        "The preload directive is missing."
+      ],
+      "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+      "issues": [
+        "includeSubDomains is not set."
+      ]
+    },
+    "csp": {
+      "present": true,
+      "report_only": false,
+      "policies": 1,
+      "issues": [
+        "'unsafe-inline' in script-src."
+      ]
+    },
+    "x_content_type_options": {
+      "present": true,
+      "value": "nosniff",
+      "ok": true
+    },
+    "framing": {
+      "x_frame_options": "DENY",
+      "frame_ancestors": true,
+      "ok": true
+    },
+    "referrer_policy": {
+      "present": true,
+      "value": "strict-origin-when-cross-origin",
+      "ok": true
+    },
+    "permissions_policy": {
+      "present": true,
+      "feature_policy_present": false
+    },
+    "cookies": []
+  },
+  "redirects": {
+    "http_to_https": {
+      "checked_url": "http://corvix-pi.vercel.app/",
+      "redirects_to_https": true,
+      "one_hop": true,
+      "first_hop_status": 308,
+      "first_hop_target": "https://corvix-pi.vercel.app/",
+      "first_hop_same_host": true,
+      "permanent": true,
+      "hops": 1,
+      "final_url": "https://corvix-pi.vercel.app/",
+      "error": null
+    },
+    "www": {
+      "host": "corvix-pi.vercel.app",
+      "sibling_host": "www.corvix-pi.vercel.app",
+      "host_final_url": "https://corvix-pi.vercel.app/",
+      "sibling_final_url": null,
+      "sibling_resolves": true,
+      "sibling_tls_error": true,
+      "same_final_url": null,
+      "error": "SSLError: HTTPSConnectionPool(host='www.corvix-pi.vercel.app', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.corvix-pi.vercel.app'. (_ssl.c:"
+    }
+  },
+  "findings": [
+    {
+      "id": "tls-sibling-not-covered",
+      "severity": "Medium",
+      "message": "The www or non-www counterpart fails its HTTPS request with a certificate or TLS error, and this host's certificate does not cover it.",
+      "evidence": {
+        "sibling_host": "www.corvix-pi.vercel.app",
+        "error": "SSLError: HTTPSConnectionPool(host='www.corvix-pi.vercel.app', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.corvix-pi.vercel.app'. (_ssl.c:"
+      }
+    },
+    {
+      "id": "hsts-weak",
+      "severity": "Low",
+      "message": "The Strict-Transport-Security header is weak.",
+      "evidence": {
+        "value": "max-age=31536000",
+        "issues": [
+          "includeSubDomains is not set."
+        ]
+      }
+    },
+    {
+      "id": "csp-weak",
+      "severity": "Low",
+      "message": "The Content-Security-Policy has obvious gaps.",
+      "evidence": {
+        "issues": [
+          "'unsafe-inline' in script-src."
+        ]
+      }
+    },
+    {
+      "id": "www-sibling-unreachable",
+      "severity": "Info",
+      "message": "The www or non-www counterpart of the host did not answer.",
+      "evidence": {
+        "sibling_host": "www.corvix-pi.vercel.app",
+        "error": "SSLError: HTTPSConnectionPool(host='www.corvix-pi.vercel.app', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.corvix-pi.vercel.app'. (_ssl.c:"
+      }
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 2,
+    "Info": 1,
+    "total": 4
+  }
+}

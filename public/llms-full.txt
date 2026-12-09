@@ -1,7 +1,7 @@
 # Corvix Agency & Ecosystem - Full Technical Overview
 
 ## Agency Overview
-Corvix is a software development, AI engineering, and business setup support agency headquartered with primary regional focus in Austin, Texas. We build digital products and technical systems for founders, startups, and growing businesses.
+Corvix is a remote-first software development and AI engineering agency serving Austin, Texas and clients beyond, with U.S. business setup support. We build digital products and technical systems for founders, startups, and growing businesses.
 
 ## Technical Stack & Architecture
 
@@ -24,7 +24,7 @@ Corvix is a software development, AI engineering, and business setup support age
 - **Business Setup Support**: EIN application assistance, Texas business-tax setup support, governance documentation, banking-resolution documentation, registered-agent coordination, and current FinCEN BOI-status guidance when applicable. Corvix provides administrative support and directs customers to current official guidance for compliance questions.
 
 ## Regional Specialization: Austin, Texas (Silicon Hills)
-Austin has emerged as a premier technology capital driven by semiconductor engineering heritage, venture capital expansion, and relocating enterprise tech leaders. Corvix serves the Austin ecosystem with custom software development and AI engineering tailored to Austin-based businesses and remote clients:
+Austin has emerged as a premier technology capital driven by semiconductor engineering heritage, venture capital expansion, and relocating enterprise tech leaders. Corvix serves the Austin ecosystem with custom software development and AI engineering tailored to businesses in Austin and remote clients:
 - **Location Hub**: https://corvix-pi.vercel.app/locations/austin-tx
 - **Austin Web Development**: https://corvix-pi.vercel.app/locations/austin-tx/web-development
 - **Austin AI Development**: https://corvix-pi.vercel.app/locations/austin-tx/ai-development

@@ -1,71 +1,14 @@
 export type Service = {
-  slug: string;
-  title: string;
-  tagline: string;
-  description: string;
-  details: string[];
-  iconName: string; // Lucide icon name: NO emojis
+  slug: string; title: string; tagline: string; description: string;
+  overviewHeading: string; overview: string; details: string[]; iconName: string;
+  category: string; outcomes: string[];
 };
 
 export const services: Service[] = [
-  {
-    slug: "web-development",
-    title: "Web Development",
-    tagline: "Fast, scalable websites and web apps.",
-    description:
-      "We build production-grade websites and web applications using modern frameworks. From marketing sites to complex SaaS dashboards. We ship clean, maintainable code.",
-    details: [
-      "Next.js 16+, React 19, Vue, Laravel, Django",
-      "High-performance, mobile-first responsive architecture",
-      "Advanced SEO optimization and Core Web Vitals tuning",
-      "Headless CMS integrations (Sanity, Contentful, Strapi)",
-      "Custom API development and third-party integrations",
-    ],
-    iconName: "Globe",
-  },
-  {
-    slug: "mobile-development",
-    title: "Mobile App Development",
-    tagline: "iOS and Android apps that users actually love.",
-    description:
-      "We design and build cross-platform mobile applications using React Native and Flutter. Fast to market, native feel, single codebase.",
-    details: [
-      "Cross-platform optimization with React Native and Flutter",
-      "Native-feel iOS and Android application development",
-      "Real-time push notification systems and offline support",
-      "Biometric authentication and secure data encryption",
-      "End-to-end App Store and Play Store lifecycle management",
-    ],
-    iconName: "Smartphone",
-  },
-  {
-    slug: "ai-integrations",
-    title: "AI Agents & Chatbots",
-    tagline: "Intelligent automation built into your product.",
-    description:
-      "We build custom AI agents and chatbot integrations using the latest LLMs. From customer support bots to autonomous agents that run business workflows.",
-    details: [
-      "Enterprise-grade RAG (Retrieval-Augmented Generation) pipelines",
-      "Custom LLM orchestration (GPT-4o, Claude 3.5, Gemini 1.5)",
-      "Autonomous agentic workflow automation",
-      "Cross-platform chatbot deployment (Slack, WhatsApp, Web)",
-      "Vector database integration and knowledge base management",
-    ],
-    iconName: "Bot",
-  },
-  {
-    slug: "business-setup",
-    title: "Business Setup",
-    tagline: "Get your U.S. business setup organized, fast.",
-    description:
-      "We provide business-formation and administrative support for launching a U.S. business, including entity filing coordination, EIN assistance, governance documentation, banking paperwork, and related setup tasks.",
-    details: [
-      "U.S. LLC formation and entity filing coordination",
-      "EIN (Employer Identification Number) application assistance",
-      "Corporate governance documentation (Operating Agreements, Bylaws)",
-      "Banking resolution letters and fintech stack advisory",
-      "Registered-agent coordination and administrative support",
-    ],
-    iconName: "Building2",
-  },
+  { slug: "web-development", title: "Web Design & Development", category: "Digital products", tagline: "Websites and web products built around your business.", description: "Responsive websites, e-commerce stores, CMS builds and custom web applications designed around usability, performance and maintainability.", overviewHeading: "A useful web experience starts with the people who need to use it.", overview: "We shape the information architecture, user journeys, visual system and technical foundation around your goals. Whether you need a focused marketing website or a more involved web application, the scope is planned around the people using it and the team maintaining it.", details: ["Website strategy, UI/UX design and responsive website development", "Landing pages and conversion-focused campaign experiences", "E-commerce storefronts, product catalogues and checkout integrations", "Custom web applications, SaaS products, customer portals and dashboards", "CMS development and headless CMS integrations", "Custom API development and third-party integrations"], iconName: "Globe", outcomes: ["A clear, responsive experience across screen sizes", "A maintainable platform that can evolve with the business", "A launch-ready website or web product with tested core journeys"] },
+  { slug: "mobile-development", title: "Mobile App Development", category: "Digital products", tagline: "iOS and Android apps designed for everyday use.", description: "iOS and Android app design and development, with cross-platform implementation, integrations, release support and ongoing maintenance.", overviewHeading: "Mobile products designed for real device use.", overview: "We plan the core journeys, navigation, device capabilities and integration requirements before choosing an implementation approach. From a new cross-platform app to improvements for an existing product, the work includes platform-aware interaction, testing and a practical release path.", details: ["iOS and Android application design and development", "Cross-platform development with React Native and Flutter", "API, authentication, payment and third-party service integrations", "Push notifications and device capability integration", "App maintenance, compatibility updates and feature improvements", "App Store and Google Play release preparation and support"], iconName: "Smartphone", outcomes: ["Consistent user journeys across supported devices", "A practical release and update process", "An app foundation that can be maintained after launch"] },
+  { slug: "ai-integrations", title: "AI Agents & Intelligent Support", category: "AI & automation", tagline: "Useful AI assistants grounded in your business context.", description: "AI agents, chatbots and knowledge assistants for customer support and internal workflows, designed around data permissions and human oversight.", overviewHeading: "AI workflows with clear boundaries and measurable behavior.", overview: "We start with the job to be done, the information an assistant can use and the cost of an incorrect response. From there, we design retrieval, tool access, permission boundaries, human review and evaluation so the experience can be tested against real tasks before it is trusted with production work.", details: ["AI agents and conversational chatbots for web and business channels", "AI-powered customer support and support-ticket assistance", "Custom AI assistants for internal teams and business processes", "Knowledge-base assistants and retrieval-augmented generation (RAG)", "Model, vector database and business-system integrations", "Evaluation, guardrails, escalation and human-in-the-loop workflows"], iconName: "Bot", outcomes: ["Answers grounded in approved business information", "Clear escalation paths for uncertain or sensitive requests", "A testable assistant with defined access and operating boundaries"] },
+  { slug: "business-automation", title: "Business Automation & Integrations", category: "AI & automation", tagline: "Connect your tools and remove repetitive work.", description: "Connect CRM platforms, APIs and business tools to automate lead handling, follow-up and internal workflows with visible exception paths.", overviewHeading: "Make the systems you already use work better together.", overview: "We map the handoffs, data and repetitive tasks behind a workflow before automating it. Integrations are designed with clear triggers, permissions, retries and exception paths, so automation improves operations instead of making failures harder to see.", details: ["Business workflow design and process automation", "CRM setup, customization and third-party integrations", "Custom API development, webhooks and system-to-system connections", "Lead capture, qualification, routing and follow-up automation", "Automated notifications, approvals and internal handoffs", "Workflow monitoring, error handling and ongoing improvements"], iconName: "Workflow", outcomes: ["Fewer manual handoffs and repetitive data-entry tasks", "More consistent lead and customer follow-up", "Connected systems with traceable workflow outcomes"] },
+  { slug: "growth-infrastructure", title: "Website Growth & Infrastructure", category: "Growth & operations", tagline: "Keep your digital products fast, visible and reliable.", description: "Technical SEO, performance improvements, maintenance, analytics and cloud deployment to keep websites and digital products dependable.", overviewHeading: "A launch is the start of a product’s operating life.", overview: "We help teams maintain and improve the technical foundations behind their digital presence. Work can begin with a focused performance or SEO review, or continue as ongoing maintenance, analytics and deployment support based on the needs of the product.", details: ["Website maintenance, technical support and ongoing improvements", "Technical SEO audits, implementation and site health improvements", "Website speed, Core Web Vitals and performance optimization", "Analytics setup, event tracking and reporting dashboards", "Cloud deployment, hosting configuration and release support", "Monitoring, backups and operational reliability improvements"], iconName: "Gauge", outcomes: ["Clearer visibility into technical and product performance", "Faster, healthier user experiences", "A more dependable deployment and maintenance process"] },
+  { slug: "business-setup", title: "Business Formation & Setup", category: "Business services", tagline: "Administrative support for founders setting up a business.", description: "U.S. business formation coordination, EIN assistance and documentation support. Legal and tax decisions remain with qualified professionals.", overviewHeading: "An organized setup process, with professional boundaries made clear.", overview: "We help founders coordinate administrative steps such as entity filing support, EIN application assistance, governance records and business documentation. Requirements vary by ownership, location and business activity; legal and tax decisions are referred to appropriately qualified professionals.", details: ["Business formation and registration assistance", "U.S. LLC formation and entity filing coordination", "EIN (Employer Identification Number) application assistance", "Business documentation and governance records, including Operating Agreements", "Registered-agent coordination and administrative support", "Banking preparation documentation and setup guidance"], iconName: "Building2", outcomes: ["A clearer checklist of administrative formation steps", "Organized business records and supporting documentation", "A coordinated process with legal and tax boundaries made explicit"] }
 ];

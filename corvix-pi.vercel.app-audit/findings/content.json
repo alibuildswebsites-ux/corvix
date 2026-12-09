@@ -1,0 +1,57 @@
+{
+  "name": "Content Quality",
+  "score": 56,
+  "weight": 23,
+  "what_works": [
+    "Service pages carry substantive, boundary-aware copy (e.g. business-setup states legal/tax decisions stay with qualified professionals)",
+    "Business/legal guides carry real disclaimers and primary sources (FinCEN, Texas Comptroller) \u2014 app/locations/austin-tx/business-setup/page.tsx, data/blogs.ts sources on 3 posts",
+    "Case studies are honest: scope/capabilities only, an explicit verification-note slot, and no invented metrics or fake testimonials (the Testimonials component is a delivery-standards/process section, not quoted clients)"
+  ],
+  "findings": [
+    {
+      "title": "19 of 41 pages are under 300 words; case studies are the thinnest",
+      "severity": "High",
+      "description": "crawl_site.py word counts: 19/41 pages <300w and 11 <200w. All five case studies measure 123\u2013172 words (median 126 by crawl) \u2014 client/project-type/lede, scope paragraph, capability list, tags, links \u2014 with no challenge, approach, timeline, role, or outcome section (app/case-studies/[slug]/page.tsx).",
+      "recommendation": "Expand each case study to ~600\u2013900 words from project records: challenge, approach, technology, Corvix role, constraints, and outcomes only where the client/project record verifies them. Keep the honest no-invented-metrics stance.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "Re-crawl shows every case study \u2265600 words and page_checks.py thin-content findings cleared without unverifiable claims."
+    },
+    {
+      "title": "Blog guides are too thin for their promised scope",
+      "severity": "High",
+      "description": "12 posts measure 313\u2013465 words (median 390) while titles promise production guides/blueprints (e.g. 'RAG Architectures: Implementing Secure Knowledge Bases'). All 12 are dated within 2026-03-25 to 2026-04-22 (sitemap lastmod), and only 3 carry a Sources section.",
+      "recommendation": "Deepen the three highest-intent posts first (AI agents Austin, RAG architectures, Texas LLC) to 1,200+ words with steps, decision criteria, verified figures and primary-source links; add Sources sections to the rest.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "Target posts exceed 1,200 visible words (page_checks.py) and every post renders a Sources section."
+    },
+    {
+      "title": "No named humans behind the expertise (E-E-A-T gap)",
+      "severity": "Medium",
+      "description": "Blog authors are three team labels only ('Corvix Engineering' \u00d77, 'Corvix AI Lab' \u00d73, 'Corvix Business' \u00d72 in data/blogs.ts); the About page names no founders, engineers or reviewers, and there are no author pages. WebSearch shows a LinkedIn founder profile, but the site itself never names a person.",
+      "recommendation": "Publish named author/reviewer bios (with only owner-confirmed names, roles and credentials), link them from articles and About, and reference them from Article/Organization schema via @id.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Articles show a named author (and reviewer where applicable) linking to a bio page; no credential appears that the owner has not confirmed."
+    },
+    {
+      "title": "Thin hub and listing pages",
+      "severity": "Medium",
+      "description": "/services measures 101 words, blog category pages 97\u2013192 words, /portfolio 265 words (crawl_site.py) \u2014 index pages that give searchers and AI extractors almost no answer text.",
+      "recommendation": "Add a 120\u2013200 word intent-matched intro block per hub (what the category/service set covers, who it is for, how to choose), keeping listings below it.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Hub pages exceed 300 words with a direct-answer first paragraph; titles/H1s unchanged."
+    },
+    {
+      "title": "Stale framework framing on performance content",
+      "severity": "Low",
+      "description": "One post is titled 'Next.js 15 Enterprise Production Guide' while the site itself runs Next.js 16.3.1 (package.json) and another post guides readers on Next.js 16; no dateModified exists anywhere to signal review cycles.",
+      "recommendation": "Refresh or retitle the Next.js 15 post to the version actually covered, add dateModified to Article schema driven by a real reviewed-on field, and set a quarterly re-verification pass for framework/legal posts.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Refreshing pass complete: no post title names a superseded major version as current guidance."
+    }
+  ]
+}

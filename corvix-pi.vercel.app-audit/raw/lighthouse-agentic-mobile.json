@@ -1,0 +1,5 @@
+{
+  "source": "local-mobile",
+  "requested_url": "https://corvix-pi.vercel.app/",
+  "error": "Local Lighthouse exited with code 1 without writing JSON: Runtime error encountered: waiting for dynamic debugging port in chrome-err.log\nError: waiting for dynamic debugging port in chrome-err.log\n    at checkReady (file:///root/.npm/_npx/1722e863ebfd623b/node_modules/chrome-launcher/dist/chrome-launcher.js:359:47)\n    at poll (file:///root/.npm/_npx/1722e863ebfd623b/node_modules/chrome-launcher/dist/chrome-launcher.js:363:17)"
+}

@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://corvix-pi.vercel.app/#organization",
+      "name": "Corvix",
+      "url": "https://corvix-pi.vercel.app",
+      "image": "https://corvix-pi.vercel.app/og-image.png",
+      "logo": "https://corvix-pi.vercel.app/android-chrome-512x512.png",
+      "email": "alibuildswebsites@gmail.com",
+      "description": "Remote-first software development, AI engineering, and business setup agency serving Austin, Texas and clients beyond.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Austin"
+        },
+        {
+          "@type": "State",
+          "name": "Texas"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/alibuildswebsites-ux"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://corvix-pi.vercel.app/#website",
+      "name": "Corvix",
+      "url": "https://corvix-pi.vercel.app",
+      "publisher": {
+        "@id": "https://corvix-pi.vercel.app/#organization"
+      },
+      "inLanguage": "en-US"
+    }
+  ]
+}

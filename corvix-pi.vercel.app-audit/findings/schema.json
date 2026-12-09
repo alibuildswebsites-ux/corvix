@@ -1,0 +1,65 @@
+{
+  "name": "Schema / Structured Data",
+  "score": 54,
+  "weight": 10,
+  "what_works": [
+    "Valid JSON-LD on every sampled template (page_checks jsonld_invalid = 0)",
+    "Type coverage: ProfessionalService sitewide (root layout), Service on service/Austin pages, Article on posts, CreativeWork on case studies"
+  ],
+  "findings": [
+    {
+      "title": "Fragmented entity graph: no @id, no sameAs, logo is an apple-touch icon",
+      "severity": "High",
+      "description": "The root ProfessionalService (app/layout.tsx) has no @id and no sameAs, uses apple-touch-icon.png (a 180px home-screen icon) as 'logo', and a gmail address. Every Service/Article/CreativeWork script re-declares an unlinked Organization 'Corvix' node, so crawlers see many disconnected entities.",
+      "recommendation": "Adopt fixes/01-organization-schema.jsonld: one @graph with @id for the organization, a real logo image, verified sameAs only, and @id references from all other scripts.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Rich Results Test / schema validator shows one connected graph; logo URL is a dedicated logo asset, not an apple-touch icon."
+    },
+    {
+      "title": "No BreadcrumbList schema despite breadcrumb UI",
+      "severity": "Medium",
+      "description": "Service, blog and Austin pages render visual breadcrumbs (PageHeader) but emit no BreadcrumbList JSON-LD.",
+      "recommendation": "Add BreadcrumbList per template (pattern in fixes/02-service-schema.jsonld) generated from the same breadcrumb data used by the UI.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Validator shows BreadcrumbList on sampled service/post/Austin pages matching the visible breadcrumbs."
+    },
+    {
+      "title": "Article schema lacks image, dateModified and publisher logo",
+      "severity": "Medium",
+      "description": "app/blog/[slug]/page.tsx Article has headline/description/datePublished/author(Organization)/publisher(name+url)/mainEntityOfPage only. Posts have no cover images, so no image property is possible today.",
+      "recommendation": "When post covers exist (Images finding), add image + publisher.logo and a reviewed-on dateModified; link author to a Person/team @id once bios exist.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Validator shows complete Article on sampled posts once covers land; before that, no fabricated image/date values."
+    },
+    {
+      "title": "Service schema is minimal on /services/* pages",
+      "severity": "Medium",
+      "description": "Service JSON-LD (app/services/[slug]/page.tsx) has name/description/provider and an OfferCatalog of Offers with no url, price, areaServed or serviceType; only Austin variants add areaServed.",
+      "recommendation": "Enrich from data/services.ts (serviceType from details, url, areaServed, provider @id) per fixes/02-service-schema.jsonld.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Validator shows Service with url/areaServed/serviceType on all six service pages."
+    },
+    {
+      "title": "FAQ content on Austin pages has no FAQPage mirror",
+      "severity": "Low",
+      "description": "app/locations/austin-tx/page.tsx and business-setup render real Q&A (remote-first delivery, AI data privacy, international formation) with no FAQPage JSON-LD.",
+      "recommendation": "Mirror the visible Q&A as FAQPage JSON-LD generated from the same data array. Expectation-setting: FAQ rich results are restricted, but the markup still aids extraction and consistency.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "FAQPage validates and exactly matches the visible questions/answers."
+    },
+    {
+      "title": "Case-study CreativeWork typing is underspecified",
+      "severity": "Low",
+      "description": "Case studies emit CreativeWork with name/description/genre/creator/image but no url to the live project, date, or creator @id (app/case-studies/[slug]/page.tsx).",
+      "recommendation": "Add url (item.liveUrl), creator @id and the project link already rendered in the page body.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Validator shows url + linked creator on sampled case studies."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+User-Agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://corvix-pi.vercel.app/sitemap.xml

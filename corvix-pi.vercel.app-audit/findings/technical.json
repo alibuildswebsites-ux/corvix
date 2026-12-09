@@ -1,0 +1,60 @@
+{
+  "name": "Technical SEO",
+  "score": 88,
+  "weight": 22,
+  "what_works": [
+    "HTTPS in one 308 hop, TLS 1.3, certificate verified (51 days to expiry, Vercel-managed)",
+    "Security headers present: HSTS, CSP, X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy (transport_check.py)",
+    "robots.txt reachable, Allow: / for *, declares sitemap; sitemap.xml valid, 40 URLs, 0 duplicates/invalid",
+    "All 41 crawled pages return 200; 0 broken internal links, 0 redirect chains, 0 orphan or uncrawled sitemap URLs",
+    "Self-referencing canonical on every crawled page; Google Search Console verification meta present in root layout",
+    "Production build passes (46 static routes, TypeScript clean) \u2014 npm run build exit 0 on 2026-12-09"
+  ],
+  "findings": [
+    {
+      "title": "Canonical host is a Vercel subdomain, not a brand domain",
+      "severity": "High",
+      "description": "SITE_URL falls back to https://corvix-pi.vercel.app (lib/site.ts) and every canonical, sitemap URL and JSON-LD url uses it. The plain names corvix.com/.co/.tech/.ca are held by unrelated entities (WebSearch, 2026-12-09), so the brand's authority, email identity (alibuildswebsites@gmail.com) and entity signals sit on a shared *.vercel.app host that the business does not own.",
+      "recommendation": "Register/attach an owned domain (e.g. corvix\u2026 on .com/.dev/.agency that is actually obtainable), set NEXT_PUBLIC_SITE_URL to it, 301 every path from corvix-pi.vercel.app, and re-verify in Search Console as a domain property.",
+      "effort": "Medium",
+      "surface": "Hosting/DNS",
+      "verify_check": "Canonical/og/sitemap host is the owned domain; old host returns single-hop 301s; GSC shows the domain property with the new sitemap submitted."
+    },
+    {
+      "title": "www sibling host fails TLS hostname verification",
+      "severity": "Low",
+      "description": "transport_check.py: www.corvix-pi.vercel.app resolves but the *.vercel.app certificate does not cover it (SSLError hostname mismatch). Anyone linking/sharing the www form hits a browser warning.",
+      "recommendation": "With the owned domain, configure apex + www with www\u2192apex 301 and a certificate covering both hosts.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "transport_check.py shows www resolves, TLS verifies, and lands on the same final URL."
+    },
+    {
+      "title": "HSTS lacks includeSubDomains and preload",
+      "severity": "Low",
+      "description": "Strict-Transport-Security is max-age=31536000 only (next.config.ts); transport_check.py flags includeSubDomains missing and preload requirements unmet.",
+      "recommendation": "After the owned domain serves HTTPS on all subdomains, add includeSubDomains. Only submit to the preload list for the registrable domain once every subdomain is HTTPS \u2014 never for the vercel.app subdomain.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "transport_check.py reports no HSTS preload gaps applicable to the owned domain."
+    },
+    {
+      "title": "Sitemap lastmod only present on blog posts (12/40 URLs)",
+      "severity": "Low",
+      "description": "app/sitemap.ts sets lastModified only for blogRoutes; static, Austin, service and case-study routes omit it. sitemap_discovery.py confirms lastmod_count=12 of 40.",
+      "recommendation": "Add truthful lastModified values from real content-change dates (e.g. per-file git history or a content data field); never emit today's date automatically.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "sitemap_discovery.py lastmod_count rises with accurate dates and no lastmod_invalid_count."
+    },
+    {
+      "title": "CSP relies on 'unsafe-inline' for scripts and styles",
+      "severity": "Low",
+      "description": "transport_check.py flags 'unsafe-inline' in script-src. This is driven by the beforeInteractive theme-init inline script in app/layout.tsx and Next/style requirements.",
+      "recommendation": "Keep for now (site is static, no user content); evaluate a nonce/hash for the theme script during the domain migration. Do not weaken frame-ancestors/object-src.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "transport_check.py CSP issues list no longer contains 'unsafe-inline' for script-src, with the theme still applying before paint."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+Corvix 2.0 is live
+We build software
+Corvix brings web and mobile engineering, applied AI, and U.S. business setup together for founders and growing teams. One partner from the first brief through launch.
+Selected work
+Products built to do real work.
+A look at the digital products and platforms delivered by the Corvix team.
+What we do
+Six ways to move your business forward.
+From the first customer-facing experience to the systems behind it, explore the services Corvix can bring together around your goals.
+Digital products
+Web Design & Development
+Websites and web products built around your business.
+Learn more
+Digital products
+Mobile App Development
+iOS and Android apps designed for everyday use.
+Learn more
+AI & automation
+AI Agents & Intelligent Support
+Useful AI assistants grounded in your business context.
+Learn more
+AI & automation
+Business Automation & Integrations
+Connect your tools and remove repetitive work.
+Learn more
+Growth & operations
+Website Growth & Infrastructure
+Keep your digital products fast, visible and reliable.
+Learn more
+Business services
+Business Formation & Setup
+Administrative support for founders setting up a business.
+Learn more
+Engineering priorities
+Good work holds up after launch.
+Made to evolve
+Clear boundaries and maintainable foundations that support the next release as requirements grow.
+Built for real use
+Responsive layouts, considered loading states and performance checks throughout the delivery cycle.
+Ready for production
+Critical user journeys are validated before release, with attention to failure cases and operational needs.
+How we work
+Clear decisions. Visible progress. Better launches.
+Good engineering is more than code. The process should make the work understandable at every stage.
+Plan the work
+Define the requirements, priorities, architecture and delivery milestones before development begins.
+Build in the open
+Work in focused iterations, review progress together and keep decisions visible as the product takes shape.
+Validate and launch
+Test core journeys, refine the experience and prepare the product for a confident release.
+How we deliver
+Good work holds up after launch.
+A clear process keeps the work reviewable from the first brief through release.
+Scope before build
+Agree the audience, requirements, constraints, priorities and success measures before implementation begins.
+Visible progress
+Review work in focused increments, keep decisions documented and make trade-offs clear as the product takes shape.
+Test the real journeys
+Validate the important user flows, responsive states and failure cases before preparing a release.
+A maintainable handover
+Leave the team with understandable implementation choices and a practical path for ongoing ownership.
+Start a project
+Have something worth building?
+Tell us what you're working on. We'll help turn the brief into a practical plan.

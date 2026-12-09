@@ -1,0 +1,51 @@
+{
+  "@comment": "Pattern file: generate one Service + BreadcrumbList per template from data/services.ts / breadcrumb data. Shown for /services/web-development. Replace the @id base when the owned domain lands.",
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://corvix-pi.vercel.app/services/web-development/#service",
+      "name": "Web Design & Development",
+      "url": "https://corvix-pi.vercel.app/services/web-development",
+      "description": "Responsive websites, e-commerce stores, CMS builds and custom web applications designed around usability, performance and maintainability.",
+      "provider": {
+        "@id": "https://corvix-pi.vercel.app/#organization"
+      },
+      "areaServed": [
+        "Austin, Texas",
+        "United States"
+      ],
+      "serviceType": [
+        "Website strategy, UI/UX design and responsive website development",
+        "Landing pages and conversion-focused campaign experiences",
+        "E-commerce storefronts, product catalogues and checkout integrations",
+        "Custom web applications, SaaS products, customer portals and dashboards",
+        "CMS development and headless CMS integrations",
+        "Custom API development and third-party integrations"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://corvix-pi.vercel.app"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://corvix-pi.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Web Design & Development",
+          "item": "https://corvix-pi.vercel.app/services/web-development"
+        }
+      ]
+    }
+  ]
+}

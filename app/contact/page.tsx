@@ -1,8 +1,7 @@
 "use client";
-import { useRef } from "react";
 import ContactForm from "@/components/ContactForm";
 import PageWrapper from "@/components/PageWrapper";
-import { useReveal } from "@/hooks/useReveal";
+import PageHeader from "@/components/PageHeader";
 import { Mail, Clock, Globe } from "lucide-react";
 
 const FORMSPREE_ID = "xvzdawkj";
@@ -26,21 +25,17 @@ const contactInfo = [
 ];
 
 export default function ContactPage() {
-  const pageRef = useRef<HTMLDivElement>(null);
-  useReveal(pageRef);
 
   return (
     <PageWrapper>
-      <div ref={pageRef} className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 pt-40 md:pt-48 pb-20 md:pb-32">
-        <p data-reveal className="text-corvix-accent text-xs font-medium tracking-[0.25em] uppercase mb-5">
-          Start a Project
-        </p>
-        <h1 data-reveal className="font-display font-extrabold text-[clamp(3rem,8vw,6rem)] leading-[0.95] tracking-tight text-corvix-text mb-8">
-          Get in Touch
-        </h1>
-        <p data-reveal className="text-corvix-muted text-xl mb-20 max-w-xl leading-relaxed">
-          Tell us about your project. We respond within 24 hours.
-        </p>
+      <div className="page-shell contact-page-shell">
+
+        <PageHeader
+          eyebrow="Contact"
+          title="Get in Touch"
+          description="Tell us about your project. We respond within 24 hours on business days."
+          breadcrumbs={[]}
+        />
 
         <div data-reveal className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Form */}

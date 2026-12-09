@@ -1,0 +1,1804 @@
+{
+  "generatedAt": "2026-12-08T09:38:21.094Z",
+  "routeCount": 38,
+  "routeCheckCount": 76,
+  "responsiveCount": 42,
+  "screenshotCount": 76,
+  "interaction": {
+    "themeToggled": {
+      "theme": "dark",
+      "stored": "dark"
+    },
+    "themePersisted": "dark",
+    "mobileOpen": {
+      "expanded": "true",
+      "firstFocused": "Services",
+      "bodyOverflow": "hidden"
+    },
+    "mobileEscape": {
+      "expanded": "false",
+      "focusRestored": true,
+      "bodyOverflow": "visible"
+    },
+    "exploreOpen": 1,
+    "exploreEscape": {
+      "menuCount": 0,
+      "focusRestored": true
+    },
+    "workspace_How we work": {
+      "actual": "A clear path to launch.",
+      "pass": true
+    },
+    "workspace_Selected work": {
+      "actual": "Work that ships.",
+      "pass": true
+    },
+    "workspace_Services": {
+      "actual": "What are you building?",
+      "pass": true
+    },
+    "workspaceService": "Mobile App Development",
+    "portfolioSearch": {
+      "cards": 1
+    },
+    "portfolioEmpty": "No matching projects",
+    "portfolioReset": 4,
+    "blogCarousel": {
+      "before": "The Austin Tech Stack: Why Series A Founders Choose Next.js 16 & Custom RAG",
+      "after": "Forming a Texas LLC in Austin: Legal Costs, Franchise Tax, and Non-Resident Strategy",
+      "counter": "02 / 03"
+    },
+    "contactForm": {
+      "valid": false,
+      "required": [
+        {
+          "name": "name",
+          "valid": false
+        },
+        {
+          "name": "email",
+          "valid": false
+        },
+        {
+          "name": "message",
+          "valid": false
+        }
+      ],
+      "method": "post",
+      "host": "formspree.io"
+    },
+    "themePersistenceVerified": {
+      "before": {
+        "theme": "light",
+        "stored": "light"
+      },
+      "toggled": {
+        "theme": "dark",
+        "stored": "dark"
+      },
+      "afterReload": {
+        "theme": "dark",
+        "stored": "dark"
+      },
+      "passed": true
+    }
+  },
+  "errorCount": 0,
+  "errors": [],
+  "checks": [
+    {
+      "route": "/",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "We build software that scales.",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/about",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "About Corvix",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Writing",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/anatomy-production-ready-react-19-app",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/anatomy-production-ready-react-19-app",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Anatomy of a Production-Ready React 19 App",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Austin Tech Stack: Why Series A Founders Choose Next.js 16 & Custom RAG",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Autonomous Agents vs. Chatbots: The Architectural Shift",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/ai",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/ai",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/business",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/business",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Business",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/engineering",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/engineering",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Engineering",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/ein-roadmap-us-business-non-residents",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/ein-roadmap-us-business-non-residents",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The EIN Roadmap: Navigating US Business Compliance as a Non-Resident",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/engineering-logic-wyoming-llc-global-founders",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/engineering-logic-wyoming-llc-global-founders",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Engineering Logic Behind Wyoming LLCs for Global Founders",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/miami-fintech-performance-engineering",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/miami-fintech-performance-engineering",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Miami’s Fintech Evolution: Why Performance Engineering is the Competitive Edge",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "From MVP to Series A: Engineering for the Scaling Lifecycle",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/nextjs-15-production-enterprise-scale",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/nextjs-15-production-enterprise-scale",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Next.js 15 in Production: Handling Enterprise Scale",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/page/2",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/page/2",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Blog",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/rag-architectures-secure-knowledge-bases",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/rag-architectures-secure-knowledge-bases",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "RAG Architectures: Implementing Secure Knowledge Bases",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/scaling-ai-agents-austin-tech-hubs",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/scaling-ai-agents-austin-tech-hubs",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Scaling AI Agents: A Technical Blueprint for Austin Tech Hubs",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/texas-llc-formation-austin-startup-guide",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/texas-llc-formation-austin-startup-guide",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Forming a Texas LLC in Austin: Legal Costs, Franchise Tax, and Non-Resident Strategy",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/zero-shift-design-optimizing-cls",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/zero-shift-design-optimizing-cls",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Zero-Shift UI: Managing Layout Stability in High-Animation Sites",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/health-predictor",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/health-predictor",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Patient Health Risk Predictor",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/lofton-platform",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/lofton-platform",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Lofton Realty Website & Property Platform",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/raza-portfolio",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/raza-portfolio",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Raza Professional Portfolio",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/tabs-manager",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/tabs-manager",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Tabs Financial Consulting Website",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/contact",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Get in Touch",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/disclaimer",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/disclaimer",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Disclaimer",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Custom Software Development & AI Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/ai-development",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/ai-development",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI Agent & Custom LLM Engineering in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/business-setup",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/business-setup",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Texas Business Setup & LLC Formation in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/mobile-app-development",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/mobile-app-development",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Mobile App Development Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/web-development",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/web-development",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Custom Web Development Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/portfolio",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/portfolio",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Portfolio",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/privacy",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Privacy Policy",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Services",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/ai-integrations",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/ai-integrations",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI Agents & Chatbots",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/business-setup",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/business-setup",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Business Setup",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile-development",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/mobile-development",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Mobile App Development",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/web-development",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/web-development",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Web Development",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "theme": "light",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/terms",
+      "bodyBg": "rgb(255, 255, 255)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Terms & Conditions",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "We build software that scales.",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/about",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "About Corvix",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Writing",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/anatomy-production-ready-react-19-app",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/anatomy-production-ready-react-19-app",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Anatomy of a Production-Ready React 19 App",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Austin Tech Stack: Why Series A Founders Choose Next.js 16 & Custom RAG",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/autonomous-agents-vs-chatbots-architectural-shift",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Autonomous Agents vs. Chatbots: The Architectural Shift",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/ai",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/ai",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/business",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/business",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Business",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/category/engineering",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/category/engineering",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Engineering",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/ein-roadmap-us-business-non-residents",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/ein-roadmap-us-business-non-residents",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The EIN Roadmap: Navigating US Business Compliance as a Non-Resident",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/engineering-logic-wyoming-llc-global-founders",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/engineering-logic-wyoming-llc-global-founders",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "The Engineering Logic Behind Wyoming LLCs for Global Founders",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/miami-fintech-performance-engineering",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/miami-fintech-performance-engineering",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Miami’s Fintech Evolution: Why Performance Engineering is the Competitive Edge",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/mvp-to-series-a-engineering-scaling-lifecycle",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "From MVP to Series A: Engineering for the Scaling Lifecycle",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/nextjs-15-production-enterprise-scale",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/nextjs-15-production-enterprise-scale",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Next.js 15 in Production: Handling Enterprise Scale",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/page/2",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/page/2",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Blog",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/rag-architectures-secure-knowledge-bases",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/rag-architectures-secure-knowledge-bases",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "RAG Architectures: Implementing Secure Knowledge Bases",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/scaling-ai-agents-austin-tech-hubs",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/scaling-ai-agents-austin-tech-hubs",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Scaling AI Agents: A Technical Blueprint for Austin Tech Hubs",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/texas-llc-formation-austin-startup-guide",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/texas-llc-formation-austin-startup-guide",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Forming a Texas LLC in Austin: Legal Costs, Franchise Tax, and Non-Resident Strategy",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/blog/zero-shift-design-optimizing-cls",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/blog/zero-shift-design-optimizing-cls",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Zero-Shift UI: Managing Layout Stability in High-Animation Sites",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/health-predictor",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/health-predictor",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Patient Health Risk Predictor",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/lofton-platform",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/lofton-platform",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Lofton Realty Website & Property Platform",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/raza-portfolio",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/raza-portfolio",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Raza Professional Portfolio",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/case-studies/tabs-manager",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/case-studies/tabs-manager",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Tabs Financial Consulting Website",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/contact",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Get in Touch",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/disclaimer",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/disclaimer",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Disclaimer",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Custom Software Development & AI Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/ai-development",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/ai-development",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI Agent & Custom LLM Engineering in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/business-setup",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/business-setup",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Texas Business Setup & LLC Formation in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/mobile-app-development",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/mobile-app-development",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Mobile App Development Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/locations/austin-tx/web-development",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/locations/austin-tx/web-development",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Custom Web Development Agency in Austin, TX",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/portfolio",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/portfolio",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Portfolio",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/privacy",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Privacy Policy",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Services",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/ai-integrations",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/ai-integrations",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "AI Agents & Chatbots",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/business-setup",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/business-setup",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Business Setup",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile-development",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/mobile-development",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Mobile App Development",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/services/web-development",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/services/web-development",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Web Development",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    },
+    {
+      "route": "/terms",
+      "theme": "dark",
+      "status": 200,
+      "url": "http://127.0.0.1:3011/terms",
+      "bodyBg": "rgb(17, 17, 17)",
+      "headerHeight": 68,
+      "h1Count": 1,
+      "h1Text": "Terms & Conditions",
+      "main": true,
+      "footer": true,
+      "footerRect": {
+        "x": 0,
+        "width": 1280
+      },
+      "overflow": false
+    }
+  ],
+  "responsive": [
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/services",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/portfolio",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/blog",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/services",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/portfolio",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/blog",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/services",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/portfolio",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/blog",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/portfolio",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/blog",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "width": 375,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 375
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/portfolio",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/blog",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "width": 768,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 768
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/portfolio",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/blog",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "width": 1024,
+      "status": 200,
+      "headerHeight": 68,
+      "h1Count": 1,
+      "overflow": false,
+      "footerWidth": 1024
+    }
+  ]
+}

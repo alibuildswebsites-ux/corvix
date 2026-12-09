@@ -1,0 +1,57 @@
+{
+  "name": "AI Search Readiness",
+  "score": 62,
+  "weight": 10,
+  "what_works": [
+    "llms.txt and llms-full.txt present (200, Lighthouse llms.txt pass) with services, Austin pages and contact details",
+    "robots.txt allows all agents via * with no accidental AI-crawler blocks; primary content is server-rendered (644 words without JS, agentic_check.py)",
+    "No hidden AI-directive text anywhere (crawl ai_directive_pages = []); service pages give extractable one-paragraph definitions"
+  ],
+  "findings": [
+    {
+      "title": "Brand entity is ambiguous across the web \u2014 'Corvix' is a crowded name",
+      "severity": "High",
+      "description": "WebSearch (2026-12-09) for the brand returns corvix.co (Colombia SaaS), corvix.tech, corvix.ca (Canadian web studio), corvix.com (domain sale), a ThemeForest 'Corvix' theme, plus LinkedIn 'Crovix Labs' and 'Corvx/Cvorix' firms. This site appears, but always inside a crowd of same-name entities, and no sameAs graph on the site disambiguates it.",
+      "recommendation": "Owned domain + fixes/01 sameAs graph + consistent LinkedIn/GitHub profiles (fixes/05) so entity resolution points at one Corvix.",
+      "effort": "Medium",
+      "surface": "Off-Site Accounts",
+      "verify_check": "Brand queries return this Corvix's owned domain/profiles as the dominant entity cluster in the 30-day recheck."
+    },
+    {
+      "title": "Absent from top WebSearch results for category queries",
+      "severity": "Medium",
+      "description": "Search & Entity Grounding Check (WebSearch Proxy), 2026-12-09: site absent from returned top results for 'AI agent development agency Austin TX', 'hire web development agency Austin Texas Next.js', and 'Texas LLC formation service Austin' \u2014 dedicated local competitors dominate those SERPs. Brand queries do surface the site and its LinkedIn presence.",
+      "recommendation": "Answer-block citability pass (fixes/05), deepen Austin service pages with local proof, and earn third-party mentions (directories, partner/client links) over the next 60 days.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "30-day recheck shows the site cited for \u22651 category/use-case query; no volume claims made from proxy data."
+    },
+    {
+      "title": "No deliberate AI-crawler policy or Content-Signal",
+      "severity": "Low",
+      "description": "agentic_check.py: robots-ai-groups = info (no named groups), content-signal = info (none declared). Everything falls through to *.",
+      "recommendation": "Owner to confirm the training policy, then adopt fixes/03-robots-or-llms.txt (draft: search=yes, ai-input=yes, ai-train=no) or amend the signal before publishing.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "robots.txt carries the owner-confirmed Content-Signal line; agentic_check.py content-signal = pass."
+    },
+    {
+      "title": "Markdown delivery absent; llms.txt structure can be tightened",
+      "severity": "Low",
+      "description": "agentic_check.py markdown-delivery: /index.md 404, no Accept negotiation. llms.txt passes Lighthouse rules with two info notes (plain-text list items inside the 'Core Capabilities & Services' H2 section).",
+      "recommendation": "Optional: restructure llms.txt capabilities as linked list items (fixes/05 guidance). Markdown negotiation is a P1 nicety, not a blocker for a server-rendered site.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "agentic_check.py llms.txt format_notes empty on re-run."
+    },
+    {
+      "title": "WebMCP / agent discovery files are N/A for this brochure site",
+      "severity": "Info",
+      "description": "agentic_check.py: webmcp-entry-point N/A, well-known api-catalog/agent-card/UCP/ARD all 404 (expected \u2014 no API/OAuth/commerce surface), contact form unannotated (0/1 forms).",
+      "recommendation": "No action unless a client portal/API launches. Revisit WebMCP form annotation when the contact/widget forms become transactional.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Re-run at next audit; N/A items remain consciously accepted."
+    }
+  ]
+}

@@ -1,0 +1,1285 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC, DataForSEO, or Ahrefs for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "ai agents",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 11,
+      "doc_frequency": 8,
+      "relevance_score": 61.5,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/category/ai",
+        "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/ai-integrations"
+      ]
+    },
+    {
+      "keyword": "business setup",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 11,
+      "doc_frequency": 8,
+      "relevance_score": 60.0,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/page/2",
+        "https://corvix-pi.vercel.app/contact",
+        "https://corvix-pi.vercel.app/disclaimer",
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/services/business-setup"
+      ]
+    },
+    {
+      "keyword": "austin tx",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 22.5,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    },
+    {
+      "keyword": "case studies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 5,
+      "relevance_score": 22.5,
+      "cluster": "studies",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+        "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+        "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+        "https://corvix-pi.vercel.app/case-studies/maham-ali",
+        "https://corvix-pi.vercel.app/case-studies/tabs-manager"
+      ]
+    },
+    {
+      "keyword": "mobile app development",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 22.42,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "keyword": "software development",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 20.12,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "keyword": "app development",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 19.5,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "keyword": "mobile app",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 19.5,
+      "cluster": "mobile",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "keyword": "web development",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 19.25,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+        "https://corvix-pi.vercel.app/portfolio",
+        "https://corvix-pi.vercel.app/services/web-development"
+      ]
+    },
+    {
+      "keyword": "austin tech",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 18.0,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs"
+      ]
+    },
+    {
+      "keyword": "mobile development",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 16.0,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/portfolio",
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "keyword": "ai engineering",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 3,
+      "relevance_score": 15.75,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "keyword": "llc formation",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 3,
+      "relevance_score": 15.75,
+      "cluster": "formation",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/engineering-logic-wyoming-llc-global-founders",
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "react 19",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 15.75,
+      "cluster": "react",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+        "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale"
+      ]
+    },
+    {
+      "keyword": "agency in austin",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 15.09,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    },
+    {
+      "keyword": "ai agent",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 15.0,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development"
+      ]
+    },
+    {
+      "keyword": "texas business setup",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 14.66,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "software development ai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 14.66,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "keyword": "business automation",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 13.5,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/business-automation"
+      ]
+    },
+    {
+      "keyword": "ai engineering agency",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.94,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about"
+      ]
+    },
+    {
+      "keyword": "business formation",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/business-setup"
+      ]
+    },
+    {
+      "keyword": "js 15",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "js",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+        "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale"
+      ]
+    },
+    {
+      "keyword": "real estate",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "real",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+        "https://corvix-pi.vercel.app/case-studies/tabs-manager"
+      ]
+    },
+    {
+      "keyword": "texas business",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "development ai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "keyword": "technical guide",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 12.0,
+      "cluster": "technical",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+        "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls"
+      ]
+    },
+    {
+      "keyword": "development agency",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.0,
+      "cluster": "development",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    },
+    {
+      "keyword": "non resident",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.0,
+      "cluster": "resident",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide"
+      ]
+    },
+    {
+      "keyword": "engineering agency",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 11.25,
+      "cluster": "engineering",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about"
+      ]
+    },
+    {
+      "keyword": "texas llc",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 11.25,
+      "cluster": "texas",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide"
+      ]
+    },
+    {
+      "keyword": "austin tech stack",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines"
+      ]
+    },
+    {
+      "keyword": "autonomous agents vs",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "agents",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift"
+      ]
+    },
+    {
+      "keyword": "mvp to series",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "series",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/mvp-to-series-a-engineering-scaling-lifecycle"
+      ]
+    },
+    {
+      "keyword": "website growth",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 10.5,
+      "cluster": "website",
+      "urls": [
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/growth-infrastructure"
+      ]
+    },
+    {
+      "keyword": "austin software ai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "ai",
+      "urls": [
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/contact"
+      ]
+    },
+    {
+      "keyword": "clinical nutrition practice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "practice",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/maham-ali"
+      ]
+    },
+    {
+      "keyword": "commercial roofing website",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "website",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/lutz-roofing"
+      ]
+    },
+    {
+      "keyword": "financial consulting website",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "website",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/tabs-manager"
+      ]
+    },
+    {
+      "keyword": "nutrition practice website",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "website",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/maham-ali"
+      ]
+    },
+    {
+      "keyword": "formation in austin",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 9.49,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "agents vs",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "agents",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift"
+      ]
+    },
+    {
+      "keyword": "autonomous agents",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "agents",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/autonomous-agents-vs-chatbots-architectural-shift"
+      ]
+    },
+    {
+      "keyword": "growth infrastructure",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "infrastructure",
+      "urls": [
+        "https://corvix-pi.vercel.app/services/growth-infrastructure"
+      ]
+    },
+    {
+      "keyword": "jailbreak detection",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "jailbreak",
+      "urls": [
+        "https://corvix-pi.vercel.app/case-studies/jailbreak-detection"
+      ]
+    },
+    {
+      "keyword": "performance engineering",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "engineering",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/miami-fintech-performance-engineering"
+      ]
+    },
+    {
+      "keyword": "tech stack",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "tech",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines"
+      ]
+    },
+    {
+      "keyword": "zero shift",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "shift",
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/zero-shift-design-optimizing-cls"
+      ]
+    },
+    {
+      "keyword": "business setup support",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 9.06,
+      "cluster": "business",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "support for austin",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 9.06,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ]
+    },
+    {
+      "keyword": "agency austin",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 9.0,
+      "cluster": "austin",
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does ai agents work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/category/ai",
+        "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/ai-integrations"
+      ]
+    },
+    {
+      "question": "How does business setup work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/page/2",
+        "https://corvix-pi.vercel.app/contact",
+        "https://corvix-pi.vercel.app/disclaimer",
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/services/business-setup"
+      ]
+    },
+    {
+      "question": "What is ai agents?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/category/ai",
+        "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/services",
+        "https://corvix-pi.vercel.app/services/ai-integrations"
+      ]
+    },
+    {
+      "question": "What is business setup?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/blog/page/2",
+        "https://corvix-pi.vercel.app/contact",
+        "https://corvix-pi.vercel.app/disclaimer",
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/services/business-setup"
+      ]
+    },
+    {
+      "question": "How does austin tx work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    },
+    {
+      "question": "How does case studies work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+        "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+        "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+        "https://corvix-pi.vercel.app/case-studies/maham-ali",
+        "https://corvix-pi.vercel.app/case-studies/tabs-manager"
+      ]
+    },
+    {
+      "question": "What is austin tx?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ]
+    },
+    {
+      "question": "What is case studies?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/case-studies/jailbreak-detection",
+        "https://corvix-pi.vercel.app/case-studies/lofton-platform",
+        "https://corvix-pi.vercel.app/case-studies/lutz-roofing",
+        "https://corvix-pi.vercel.app/case-studies/maham-ali",
+        "https://corvix-pi.vercel.app/case-studies/tabs-manager"
+      ]
+    },
+    {
+      "question": "How does software development work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "question": "What is software development?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ]
+    },
+    {
+      "question": "How does app development work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "question": "How does mobile app development work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "question": "How does mobile app work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "question": "What is app development?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "question": "What is mobile app development?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    },
+    {
+      "question": "What is mobile app?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "agency in austin",
+      "page_count": 3,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "agency austin",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "ai agent",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "ai agents",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs",
+        "https://corvix-pi.vercel.app/services/ai-integrations"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "ai business",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog",
+        "https://corvix-pi.vercel.app/services"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "ai engineering",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "ai engineering agency",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "app development",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "austin software",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/contact"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "austin software ai",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/contact"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "austin tech",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/austin-tech-stack-nextjs-16-rag-pipelines",
+        "https://corvix-pi.vercel.app/blog/scaling-ai-agents-austin-tech-hubs"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "development agency",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/web-development"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "development ai",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "development austin",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "engineering agency",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/about"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "formation in austin",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "llc formation",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide",
+        "https://corvix-pi.vercel.app/locations/austin-tx/business-setup"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "mobile app",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "mobile app development",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+        "https://corvix-pi.vercel.app/services/mobile-development"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "non resident",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/ein-roadmap-us-business-non-residents",
+        "https://corvix-pi.vercel.app/blog/texas-llc-formation-austin-startup-guide"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "production guide",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/blog/anatomy-production-ready-react-19-app",
+        "https://corvix-pi.vercel.app/blog/nextjs-15-production-enterprise-scale"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "software ai",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/about",
+        "https://corvix-pi.vercel.app/contact"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "software development",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "software development ai",
+      "page_count": 2,
+      "urls": [
+        "https://corvix-pi.vercel.app/",
+        "https://corvix-pi.vercel.app/locations/austin-tx"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    }
+  ]
+}

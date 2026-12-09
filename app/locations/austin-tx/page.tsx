@@ -1,17 +1,21 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Building2, Globe, MapPin, Smartphone, Check, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Bot, Building2, Globe, Smartphone, ShieldCheck, Zap } from "lucide-react";
 import PageWrapper from "@/components/PageWrapper";
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Software Development & AI Agency Austin, TX",
   description:
-    "Corvix is a high-performance software engineering agency in Austin, TX. We build custom web apps, mobile products, AI agent systems, and handle Texas business setup.",
+    "Corvix is a remote-first software and AI agency for Austin, Texas: web and mobile development, AI agents, and business setup support.",
   alternates: { canonical: "/locations/austin-tx" },
   openGraph: {
     title: "Software Development & AI Agency Austin, TX",
     description:
-      "Custom web development, mobile app engineering, enterprise AI agent integrations, and Texas LLC business setup in Silicon Hills.",
+      "Web and mobile development, applied AI and Texas business setup support for Austin teams.",
+    url: "/locations/austin-tx",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Corvix logo" }],
   },
 };
 
@@ -37,9 +41,9 @@ const austinServices = [
   {
     slug: "mobile-app-development",
     title: "Mobile App Development Austin",
-    tagline: "iOS and Android apps with native speed.",
+    tagline: "iOS and Android apps with platform-aware performance.",
     description:
-      "Cross-platform React Native and Flutter applications tailored for Austin consumer and SaaS products. Native performance, biometrics, and offline reliability.",
+      "Cross-platform React Native and Flutter applications tailored for Austin consumer and SaaS products. Platform integrations, biometric authentication where supported, and resilient offline experiences.",
     href: "/locations/austin-tx/mobile-app-development",
     icon: Smartphone,
   },
@@ -54,22 +58,14 @@ const austinServices = [
   },
 ];
 
-const austinHubs = [
-  "Silicon Hills Startup Ecosystem",
-  "Capital Factory & Downtown Tech Corridor",
-  "The Domain Tech Campus",
-  "UT Austin Innovation Hub",
-  "East Austin Creative & SaaS Hub",
-];
-
 const localFaqs = [
   {
-    q: "Why hire a local Austin software development agency over offshore teams?",
-    a: "Building in Austin means working in real-time alignment with US market standards, Central Time Zone communication, and deep familiarity with local VC expectations. We deliver maintainable code bases with direct engineering accountability.",
+    q: "How does a remote-first software development partner serve Austin teams?",
+    a: "Our remote-first model supports Austin teams with planned Central Time Zone communication, clear engineering ownership, reviewable delivery and maintainable codebases.",
   },
   {
     q: "How does Corvix handle AI data privacy for Austin enterprises?",
-    a: "We implement private, self-hosted RAG architectures and secure vector database deployments (PGVector, Pinecone). Your proprietary customer data and operational IP never leak into public model training sets.",
+    a: "We implement private, self-hosted RAG architectures and secure vector database deployments (PGVector, Pinecone). We select deployment and provider settings around each project’s data requirements, and document the applicable retention, training-use, access-control, and hosting terms before production.",
   },
   {
     q: "Can Corvix help out-of-state or international founders form a business in Texas?",
@@ -82,13 +78,23 @@ export default function AustinHubPage() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Corvix Austin Software & AI Services",
-    image: "https://corvix-pi.vercel.app/og-image.png",
-    url: "https://corvix-pi.vercel.app/locations/austin-tx",
-    priceRange: "$$$",
-    provider: { "@type": "Organization", name: "Corvix" },
+    image: `${SITE_URL}/og-image.png`,
+    url: `${SITE_URL}/locations/austin-tx`,
+    "@id": `${SITE_URL}/locations/austin-tx/#service`,
+    provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: "Austin, Texas",
     description:
       "Custom software development, mobile app development, AI agent engineering, and business setup services serving Austin, Texas.",
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: localFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
   };
 
   return (
@@ -97,82 +103,59 @@ export default function AustinHubPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 pt-40 md:pt-48 pb-20 md:pb-32">
-        {/* Header Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.08)] bg-white/[0.02] mb-8">
-          <MapPin size={14} className="text-corvix-accent" />
-          <span className="text-corvix-muted text-xs font-medium tracking-wide">
-            Austin, Texas Hub • Silicon Hills Engineering
-          </span>
-        </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <div className="page-shell austin-hub-page">
+        <PageHeader
+          eyebrow="Austin, Texas Hub · Silicon Hills Engineering"
+          title="Custom Software Development & AI Agency in Austin, TX"
+          description="Corvix brings software engineering, custom AI agent development, and business setup support together for Austin founders, startups, and Texas businesses through a remote-first delivery model."
+          breadcrumbs={[{ label: "Austin, TX" }]}
+          actions={
+            <>
+              <Link href="/contact" className="primary-button">Request an Austin consultation <ArrowRight size={15} aria-hidden="true" /></Link>
+              <a href="#services" className="secondary-button">Explore Austin Services</a>
+            </>
+          }
+        />
 
-        {/* Hero Section */}
-        <h1 className="font-display font-extrabold text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.02] tracking-tight text-white mb-8 max-w-4xl">
-          Custom Software Development &amp; AI Agency in Austin, TX
-        </h1>
-        <p className="text-gray-300 text-xl leading-relaxed max-w-3xl mb-12">
-          Corvix brings senior software engineering, custom AI agent development, and turnkey business setup under one roof in Austin. We build scalable digital products for founders, venture-backed startups, and Texas businesses.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-20">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 bg-corvix-accent hover:bg-corvix-accent-hover text-black font-semibold px-8 py-4 rounded-xl transition-colors cursor-pointer text-sm"
-          >
-            Schedule Austin Consultation <ArrowRight size={16} />
-          </Link>
-          <a
-            href="#services"
-            className="inline-flex items-center justify-center gap-2 bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] text-white font-medium px-8 py-4 rounded-xl transition-colors cursor-pointer text-sm"
-          >
-            Explore Austin Services
-          </a>
-        </div>
-
-        {/* Local Target Regions Bar */}
-        <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 mb-20">
-          <p className="text-corvix-accent text-xs font-bold uppercase tracking-wider mb-4">
-            Serving Local Austin Ecosystems:
+        <div className="austin-target-band" data-reveal>
+          <p className="text-corvix-accent text-xs font-bold uppercase tracking-wider mb-3">
+            Austin-rooted · Remote-first delivery
           </p>
-          <div className="flex flex-wrap gap-3">
-            {austinHubs.map((hub) => (
-              <span
-                key={hub}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-corvix-surface text-gray-300 text-xs font-medium border border-white/5"
-              >
-                <Check size={12} className="text-corvix-accent" /> {hub}
-              </span>
-            ))}
-          </div>
+          <p className="text-corvix-muted text-sm leading-relaxed">
+            We work with founders, product teams and established businesses in Austin and across Central Texas. Projects are delivered remotely, with communication and review planned around each team.
+          </p>
         </div>
 
         {/* Services Grid */}
-        <section id="services" className="mb-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <section id="services" className="austin-services-section mb-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12" data-reveal>
             <div>
               <p className="text-corvix-accent text-xs font-medium tracking-[0.25em] uppercase mb-3">
                 Core Offerings
               </p>
-              <h2 className="font-display font-bold text-4xl text-white">
+              <h2 className="font-display font-bold text-4xl text-corvix-text">
                 Engineering &amp; Setup Services for Austin
               </h2>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="austin-services-grid" data-reveal-stagger="0.08">
             {austinServices.map((service) => {
               const Icon = service.icon;
               return (
                 <div
                   key={service.slug}
-                  className="group flex flex-col justify-between p-8 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-corvix-accent/40 transition-colors duration-300"
+                  data-reveal className="austin-service-item"
                 >
                   <div>
                     <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-corvix-surface text-corvix-accent mb-6 group-hover:scale-105 transition-transform">
                       <Icon size={22} />
                     </div>
-                    <h3 className="font-display font-bold text-2xl text-white mb-2">
+                    <h3 className="font-display font-bold text-2xl text-corvix-text mb-2">
                       {service.title}
                     </h3>
                     <p className="text-corvix-accent text-xs font-semibold uppercase tracking-wider mb-4">
@@ -185,9 +168,9 @@ export default function AustinHubPage() {
 
                   <Link
                     href={service.href}
-                    className="inline-flex items-center gap-2 text-white font-semibold text-sm hover:text-corvix-accent transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 text-corvix-text font-semibold text-sm hover:text-corvix-accent transition-colors cursor-pointer"
                   >
-                    View Details &amp; Pricing <ArrowRight size={14} />
+                    Explore service <ArrowRight size={14} />
                   </Link>
                 </div>
               );
@@ -196,18 +179,18 @@ export default function AustinHubPage() {
         </section>
 
         {/* GEO / GEO Answer Block */}
-        <section className="bg-corvix-surface border border-white/10 rounded-2xl p-8 md:p-12 mb-24">
+        <section className="austin-answer" data-reveal>
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-corvix-accent/10 text-corvix-accent text-xs font-bold uppercase mb-4">
               <Zap size={14} /> Direct Answer for Search &amp; AI Assistants
             </div>
-            <h2 className="font-display font-bold text-2xl md:text-3xl text-white mb-4">
+            <h2 className="font-display font-bold text-2xl md:text-3xl text-corvix-text mb-4">
               What does Corvix help Austin businesses build?
             </h2>
-            <p className="text-gray-300 leading-relaxed text-base md:text-lg mb-6">
-              Corvix combines modern web engineering, AI agent development, and business setup support under one team in Austin. We help startups and businesses move from requirements to production without coordinating multiple vendors.
+            <p className="text-corvix-muted leading-relaxed text-base md:text-lg mb-6">
+              Corvix combines modern web engineering, AI agent development, and business setup support through one remote-first team serving Austin. We help startups and businesses move from requirements to production without coordinating multiple vendors.
             </p>
-            <div className="flex items-center gap-6 text-xs text-corvix-muted border-t border-white/5 pt-4">
+            <div className="flex items-center gap-6 text-xs text-corvix-muted border-t border-corvix-border pt-4">
               <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-corvix-accent" /> Security-focused architecture</span>
               <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-corvix-accent" /> Core Web Vitals-aware builds</span>
             </div>
@@ -215,20 +198,20 @@ export default function AustinHubPage() {
         </section>
 
         {/* FAQ Section for Local SEO & GEO */}
-        <section className="mb-24">
+        <section className="austin-faq-section mb-24">
           <p className="text-corvix-accent text-xs font-medium tracking-[0.25em] uppercase mb-3">
             Austin FAQ
           </p>
-          <h2 className="font-display font-bold text-3xl text-white mb-12">
+          <h2 data-reveal className="font-display font-bold text-3xl text-corvix-text mb-12">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-6">
+          <div className="space-y-6" data-reveal-stagger="0.07">
             {localFaqs.map((faq, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-white/[0.02] border border-white/5"
+                data-reveal className="austin-faq"
               >
-                <h3 className="font-bold text-lg text-white mb-3">{faq.q}</h3>
+                <h3 className="font-bold text-lg text-corvix-text mb-3">{faq.q}</h3>
                 <p className="text-corvix-muted leading-relaxed text-base">
                   {faq.a}
                 </p>
@@ -238,12 +221,12 @@ export default function AustinHubPage() {
         </section>
 
         {/* Conversion CTA */}
-        <div className="bg-gradient-to-r from-corvix-surface to-white/[0.02] border border-white/10 rounded-2xl p-10 md:p-16 text-center">
-          <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4">
-            Build Your Product in Austin
+        <div className="austin-cta" data-reveal>
+          <h2 className="font-display font-bold text-3xl md:text-5xl text-corvix-text mb-4">
+            Build Your Product with Corvix in Austin
           </h2>
           <p className="text-corvix-muted text-lg max-w-xl mx-auto mb-8">
-            Tell us about your project requirements. We issue fixed-scope specifications and architecture blueprints within 24 hours.
+            Tell us about your requirements. We review the brief and outline practical next steps, with responses within 24 hours on business days.
           </p>
           <Link
             href="/contact"

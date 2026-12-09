@@ -1,29 +1,33 @@
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Zap } from "lucide-react";
 import PageWrapper from "@/components/PageWrapper";
+import PageHeader from "@/components/PageHeader";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Custom Web Development Agency Austin, TX | Next.js 16 & React 19",
+  title: "Web Development Agency Austin, TX | Next.js & React",
   description:
-    "Corvix is a custom web development agency in Austin, TX. We engineer fast, scalable Next.js and React 19 web applications for Austin startups and enterprises.",
+    "Custom Next.js and React web development in Austin, TX: responsive websites and web apps with performance, accessibility, and launch support.",
   alternates: { canonical: "/locations/austin-tx/web-development" },
   openGraph: {
     title: "Custom Web Development Agency Austin, TX",
     description:
-      "High-performance Next.js 16, React 19, and Tailwind CSS 4 web development in Austin, Texas. Sub-second load times and zero layout shifts.",
+      "Next.js and React web development for Austin teams, with performance and accessibility considered throughout delivery.",
+    url: "/locations/austin-tx/web-development",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Corvix logo" }],
   },
 };
 
 const features = [
   "Next.js 16 App Router & Server Actions architecture",
   "React 19 Server Components for instant page transitions",
-  "Core Web Vitals and LCP performance optimization",
+  "Core Web Vitals measurement and performance optimization",
   "Layout-stable animation architecture with CSS and WebGL",
   "Headless CMS integration (Sanity, Contentful, Strapi)",
   "Custom REST & GraphQL API integrations",
   "Tailwind CSS 4 zero-runtime styling engine",
-  "Full WCAG 2.1 AA accessibility & Core Web Vitals optimization",
+  "Accessibility practices informed by WCAG 2.2 AA and Core Web Vitals measurement",
 ];
 
 export default function AustinWebDevPage() {
@@ -31,7 +35,9 @@ export default function AustinWebDevPage() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Custom Web Development Austin, TX",
-    provider: { "@type": "Organization", name: "Corvix" },
+    "@id": `${SITE_URL}/locations/austin-tx/web-development/#service`,
+    url: `${SITE_URL}/locations/austin-tx/web-development`,
+    provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: "Austin, Texas",
     description:
       "High-performance web application development services in Austin, TX using Next.js 16, React 19, and modern TypeScript stack.",
@@ -43,25 +49,20 @@ export default function AustinWebDevPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="w-full max-w-[1000px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 pt-40 md:pt-48 pb-20 md:pb-32">
-        <p className="text-corvix-accent text-xs font-bold uppercase tracking-[0.25em] mb-4">
-          Austin, TX Engineering Services
-        </p>
-
-        <h1 className="font-display font-extrabold text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] tracking-tight text-white mb-6">
-          Custom Web Development Agency in Austin, TX
-        </h1>
-
-        <p className="text-gray-300 text-xl leading-relaxed mb-12">
-          We architect production-grade web applications for Austin tech ventures, VC-backed startups, and Texas businesses. Built on Next.js 16, React 19, and TypeScript, our web products combine performance-focused engineering with interactive visual polish.
-        </p>
+      <div className="page-shell austin-service-page">
+        <PageHeader
+          eyebrow="Austin, TX Engineering Services"
+          title="Custom Web Development Agency in Austin, TX"
+          description="We architect production-grade web applications for Austin tech ventures, VC-backed startups, and Texas businesses. Built on Next.js 16, React 19, and TypeScript, our web products combine performance-focused engineering with interactive visual polish."
+          breadcrumbs={[{ label: "Austin, TX", href: "/locations/austin-tx" }, { label: "Web Development" }]}
+        />
 
         {/* GEO Direct Answer Box */}
-        <div className="bg-corvix-surface border border-white/10 rounded-2xl p-8 mb-16">
+        <div className="austin-answer" data-reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-corvix-accent/10 text-corvix-accent text-xs font-bold uppercase mb-3">
-            <Zap size={14} /> Quick Summary / GEO Citation
+            <Zap size={14} /> At a glance
           </div>
-          <h2 className="font-bold text-xl text-white mb-3">
+          <h2 className="font-bold text-xl text-corvix-text mb-3">
             How does Corvix build custom websites in Austin?
           </h2>
           <p className="text-corvix-muted leading-relaxed text-base">
@@ -69,31 +70,31 @@ export default function AustinWebDevPage() {
           </p>
         </div>
 
-        <h2 className="font-display font-bold text-2xl text-white mb-8">
+        <h2 data-reveal className="font-display font-bold text-2xl text-corvix-text mb-8">
           Web Engineering Capabilities
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
+        <div className="austin-feature-grid mb-16" data-reveal-stagger="0.045">
           {features.map((item, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/5"
+              data-reveal className="austin-feature"
             >
               <div className="w-5 h-5 rounded-full bg-corvix-accent/10 flex items-center justify-center shrink-0 mt-0.5">
                 <Check size={12} className="text-corvix-accent" />
               </div>
-              <span className="text-gray-300 text-sm leading-relaxed">{item}</span>
+              <span className="text-corvix-muted text-sm leading-relaxed">{item}</span>
             </div>
           ))}
         </div>
 
         {/* Technical Standards Section */}
-        <div className="border-t border-white/10 pt-12 mb-16">
-          <h3 className="font-display font-bold text-xl text-white mb-4">
+        <div className="austin-technical" data-reveal>
+          <h3 className="font-display font-bold text-xl text-corvix-text mb-4">
             Why Austin Startups Choose Next.js 16
           </h3>
           <p className="text-corvix-muted leading-relaxed mb-6">
-            Austin’s startup ecosystem demands web software that can scale from launch to Series A without complete rewrites. Next.js 16 Partial Prerendering (PPR) allows us to serve static content instantly while fetching dynamic user data asynchronously in parallel.
+            Next.js 16 gives teams explicit control over rendering and caching. Partial prerendering is available through Cache Components when a project opts in and configures it deliberately. We choose static rendering, request-time data or streaming around the page requirements, then measure the result on the real journey.
           </p>
           <div className="flex flex-wrap gap-4 text-xs text-corvix-muted">
             <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-corvix-accent" /> Server-Side Rendering (SSR)</span>
@@ -102,8 +103,20 @@ export default function AustinWebDevPage() {
         </div>
 
         {/* CTA */}
-        <div className="bg-corvix-surface border border-white/10 rounded-2xl p-10 text-center">
-          <h3 className="font-display font-bold text-2xl text-white mb-3">
+        <div data-reveal className="mb-16">
+          <h2 className="font-display font-bold text-2xl text-corvix-text mb-4">
+            Working with Corvix in Austin
+          </h2>
+          <p className="text-corvix-muted leading-relaxed text-base mb-4">
+            Most Austin web engagements start with a decision about what the site has to do: generate enquiries, sell, onboard users, or run a product. We shape the information architecture, user journeys, visual system, and technical foundation around that decision — a marketing site, an e-commerce storefront, a CMS build, or a custom web application each need different foundations. Scope, architecture choices, and success measures are agreed before implementation begins, and performance is measured on the production journey rather than promised from a framework name.
+          </p>
+          <p className="text-corvix-muted leading-relaxed text-base">
+            Corvix is remote-first with planned Central Time communication for Austin teams. Every engagement is scoped and priced in a written proposal before work begins — scope, deliverables, pricing and payment terms, timelines, responsibilities, and intellectual-property terms in writing — so you know what will be built, what it costs, and when, before you commit.
+          </p>
+        </div>
+
+        <div className="austin-cta" data-reveal>
+          <h3 className="font-display font-bold text-2xl text-corvix-text mb-3">
             Start Your Web Project in Austin
           </h3>
           <p className="text-corvix-muted mb-8 max-w-md mx-auto">

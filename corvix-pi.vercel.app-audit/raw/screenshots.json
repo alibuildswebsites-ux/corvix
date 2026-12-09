@@ -1,0 +1,70 @@
+Capturing desktop screenshot...
+claude-seo warning: running as root, where Chromium's sandbox cannot start, so the page is rendered without it: a browser exploit would run as root.
+Run as a regular user to get the sandbox, or set CLAUDE_SEO_CHROMIUM_REQUIRE_SANDBOX=1 to fail instead of rendering unsandboxed.
+  [OK] Saved to /root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_desktop.png
+Capturing laptop screenshot...
+  [OK] Saved to /root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_laptop.png
+Capturing tablet screenshot...
+  [OK] Saved to /root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_tablet.png
+Capturing mobile screenshot...
+  [OK] Saved to /root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_mobile.png
+{
+  "captures": [
+    {
+      "url": "https://corvix-pi.vercel.app/",
+      "output": "/root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_desktop.png",
+      "viewport": "desktop",
+      "success": true,
+      "sandbox": false,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/",
+      "output": "/root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_laptop.png",
+      "viewport": "laptop",
+      "success": true,
+      "sandbox": false,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/",
+      "output": "/root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_tablet.png",
+      "viewport": "tablet",
+      "success": true,
+      "sandbox": false,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/",
+      "output": "/root/Desktop/corvix/corvix-pi.vercel.app-audit/screenshots/corvix-pi_vercel_app_mobile.png",
+      "viewport": "mobile",
+      "success": true,
+      "sandbox": false,
+      "error": null,
+      "full_page": false,
+      "scroll_through": null,
+      "scroll_timed_out": false,
+      "settle": null,
+      "hide_overlays": false,
+      "overlays_hidden": null
+    }
+  ]
+}

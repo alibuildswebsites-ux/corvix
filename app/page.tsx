@@ -1,34 +1,108 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import HomeHero from "@/components/HomeHero";
-import ServiceCard from "@/components/ServiceCard";
-import PortfolioCard from "@/components/PortfolioCard";
 import Testimonials from "@/components/Testimonials";
+import SectionHeading from "@/components/SectionHeading";
 import { services } from "@/data/services";
 import { portfolioItems } from "@/data/portfolio";
-import ScrollRevealRoot from "@/components/ScrollRevealRoot";
+import ServiceCard from "@/components/ServiceCard";
+import HomeWorkRail from "@/components/sites/hugeinc-com-50360814/root-8a5edab2/HomeWorkRail";
+
+const deliverySteps = [
+  { number: "01", title: "Plan the work", description: "Define the requirements, priorities, architecture and delivery milestones before development begins." },
+  { number: "02", title: "Build in the open", description: "Work in focused iterations, review progress together and keep decisions visible as the product takes shape." },
+  { number: "03", title: "Validate and launch", description: "Test core journeys, refine the experience and prepare the product for a confident release." },
+];
 
 export default function Home() {
   return (
-    <ScrollRevealRoot>
-    <div className="relative">
+    <>
       <HomeHero />
+
+      <HomeWorkRail items={portfolioItems} />
+
+      <section className="home-services-section" id="services">
+        <div className="site-container">
+          <div className="home-section-intro" data-reveal>
+            <SectionHeading
+              eyebrow="What we do"
+              title="Six ways to move your business forward."
+              description="From the first customer-facing experience to the systems behind it, explore the services Corvix can bring together around your goals."
+            />
+            <Link href="/services" className="section-link">Explore all services <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          </div>
+          <div className="home-services-grid" data-reveal-stagger="0.08">
+            {services.map((service) => <ServiceCard key={service.slug} service={service} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-quality-section">
+        <div className="site-container home-quality-layout">
+          <div className="home-quality-heading" data-reveal>
+            <p className="eyebrow">Engineering priorities</p>
+            <h2>Good work holds up after launch.</h2>
+          </div>
+          <div className="home-quality-grid" data-reveal-stagger="0.075">
+            <article data-reveal><span>01 / Architecture</span><h3>Made to evolve</h3><p>Clear boundaries and maintainable foundations that support the next release as requirements grow.</p></article>
+            <article data-reveal><span>02 / Performance</span><h3>Built for real use</h3><p>Responsive layouts, considered loading states and performance checks throughout the delivery cycle.</p></article>
+            <article data-reveal><span>03 / Reliability</span><h3>Ready for production</h3><p>Critical user journeys are validated before release, with attention to failure cases and operational needs.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-process-section">
+        <div className="site-container home-process-layout">
+          <div className="home-process-heading" data-reveal>
+            <p className="eyebrow">How we work</p>
+            <h2>Clear decisions. Visible progress. Better launches.</h2>
+            <p>Good engineering is more than code. The process should make the work understandable at every stage.</p>
+          </div>
+          <div className="home-process-steps" data-reveal-stagger="0.08">
+            {deliverySteps.map((step) => (
+              <article data-reveal key={step.number}>
+                <span>{step.number}</span>
+                <div><h3>{step.title}</h3><p>{step.description}</p></div>
+                <Check size={16} aria-hidden="true" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Testimonials />
-      <section id="services" className="border-t border-[rgba(255,255,255,0.08)]">
-        <div className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-24">
-          <div data-reveal className="flex items-end justify-between mb-14"><div><p className="text-corvix-accent text-xs font-medium tracking-[0.25em] uppercase mb-3">What We Do</p><h2 className="font-display font-bold text-5xl text-corvix-text">Services</h2></div><Link href="/services" className="hidden md:inline-flex items-center gap-1.5 text-corvix-muted hover:text-corvix-accent text-sm font-medium transition-colors duration-200">All services <ArrowUpRight size={14} /></Link></div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">{services.map((service) => <ServiceCard key={service.slug} service={service} />)}</div>
-          <div className="mt-8 md:hidden"><Link href="/services" className="inline-flex items-center gap-1.5 text-corvix-muted hover:text-corvix-accent text-sm font-medium transition-colors duration-200">All services <ArrowUpRight size={14} /></Link></div>
+
+      <section className="home-cta" id="austin">
+        <div className="site-container">
+          <div className="home-cta-panel" data-reveal>
+            <div>
+              <p className="eyebrow">Austin, Texas</p>
+              <h2>Software, AI, and business setup in Austin.</h2>
+              <p>Corvix is remote-first and serves Austin founders, startups, and growing businesses across web development, AI agent development, mobile apps, and Texas business setup.</p>
+            </div>
+            <div>
+              <Link href="/locations/austin-tx/web-development" className="section-link">Web development in Austin <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link href="/locations/austin-tx/ai-development" className="section-link">AI development in Austin <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link href="/locations/austin-tx/mobile-app-development" className="section-link">Mobile app development in Austin <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link href="/locations/austin-tx/business-setup" className="section-link">Texas business setup in Austin <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link href="/locations/austin-tx" className="section-link">All Austin services <ArrowUpRight size={14} aria-hidden="true" /></Link>
+            </div>
+          </div>
         </div>
       </section>
-      <section id="portfolio" className="border-t border-[rgba(255,255,255,0.08)]">
-        <div className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-24">
-          <div data-reveal className="flex items-end justify-between mb-14"><div><p className="text-corvix-accent text-xs font-medium tracking-[0.25em] uppercase mb-3">Our Work</p><h2 className="font-display font-bold text-5xl text-corvix-text">Portfolio</h2></div><Link href="/portfolio" className="hidden md:inline-flex items-center gap-1.5 text-corvix-muted hover:text-corvix-accent text-sm font-medium transition-colors duration-200">All work <ArrowUpRight size={14} /></Link></div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{portfolioItems.map((item) => <PortfolioCard key={item.id} item={item} />)}</div>
+
+      <section className="home-cta" id="cta">
+        <div className="site-container">
+          <div className="home-cta-panel" data-reveal>
+            <div>
+              <p className="eyebrow">Start a project</p>
+              <h2>Have something worth building?</h2>
+              <p>Tell us what you&apos;re working on. We&apos;ll help turn the brief into a practical plan.</p>
+            </div>
+            <Link href="/contact" className="primary-button">Talk to Corvix <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
-      <section id="cta" className="border-t border-[rgba(255,255,255,0.08)]"><div className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 lg:px-20 py-20 md:py-32 text-center"><h2 data-reveal className="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-tight text-corvix-text mb-6">Ready to build<br />something real?</h2><p data-reveal data-reveal-delay="0.08" className="text-corvix-muted text-xl mb-10 max-w-md mx-auto">Tell us what you&apos;re working on. We&apos;ll take it from idea to production.</p><div data-reveal data-reveal-delay="0.14"><Link href="/contact" className="inline-flex items-center gap-2 bg-corvix-accent hover:bg-corvix-accent-hover text-black font-semibold px-10 py-4 rounded-xl transition-colors duration-200">Start a Project</Link></div></div></section>
-    </div>
-    </ScrollRevealRoot>
+    </>
   );
 }

@@ -1,0 +1,130 @@
+{
+  "target": "https://corvix-pi.vercel.app",
+  "robots_url": "https://corvix-pi.vercel.app/robots.txt",
+  "declared": [
+    {
+      "url": "https://corvix-pi.vercel.app/sitemap.xml",
+      "query_redacted": false
+    }
+  ],
+  "found": [
+    {
+      "url": "https://corvix-pi.vercel.app/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    }
+  ],
+  "checked": [
+    {
+      "url": "https://corvix-pi.vercel.app/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/sitemap_index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/sitemap-index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://corvix-pi.vercel.app/wp-sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    }
+  ],
+  "warnings": [],
+  "error": null,
+  "expanded": {
+    "files": [
+      {
+        "url": "https://corvix-pi.vercel.app/sitemap.xml",
+        "query_redacted": false,
+        "source": "robots.txt",
+        "status_code": 200,
+        "kind": "urlset",
+        "valid": true,
+        "error": null,
+        "gzip": false,
+        "bytes": 6222,
+        "decompressed_bytes": null,
+        "url_count": 40,
+        "child_count": 0,
+        "invalid_loc_count": 0,
+        "duplicate_count": 0,
+        "lastmod_count": 12,
+        "lastmod_invalid_count": 0,
+        "lastmod_oldest": "2026-03-25T00:00:00.000Z",
+        "lastmod_newest": "2026-04-22T00:00:00.000Z",
+        "lastmod_most_common": "2026-04-22T00:00:00.000Z",
+        "lastmod_identical_share": 0.0833,
+        "cross_host_url_count": 0,
+        "cross_host_url_examples": [],
+        "redacted_url_count": 0,
+        "redacted_url_examples": [],
+        "findings": [],
+        "sample_urls": [
+          "https://corvix-pi.vercel.app",
+          "https://corvix-pi.vercel.app/about",
+          "https://corvix-pi.vercel.app/services",
+          "https://corvix-pi.vercel.app/portfolio",
+          "https://corvix-pi.vercel.app/contact",
+          "https://corvix-pi.vercel.app/blog",
+          "https://corvix-pi.vercel.app/privacy",
+          "https://corvix-pi.vercel.app/terms",
+          "https://corvix-pi.vercel.app/disclaimer",
+          "https://corvix-pi.vercel.app/locations/austin-tx",
+          "https://corvix-pi.vercel.app/locations/austin-tx/web-development",
+          "https://corvix-pi.vercel.app/locations/austin-tx/ai-development",
+          "https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development",
+          "https://corvix-pi.vercel.app/locations/austin-tx/business-setup",
+          "https://corvix-pi.vercel.app/services/web-development",
+          "https://corvix-pi.vercel.app/services/mobile-development",
+          "https://corvix-pi.vercel.app/services/ai-integrations",
+          "https://corvix-pi.vercel.app/services/business-automation",
+          "https://corvix-pi.vercel.app/services/growth-infrastructure",
+          "https://corvix-pi.vercel.app/services/business-setup"
+        ]
+      }
+    ],
+    "totals": {
+      "sitemap_files": 1,
+      "total_urls": 40,
+      "unique_urls": 40,
+      "duplicates_within_files": 0,
+      "duplicates_across_files": 0,
+      "invalid_locs": 0
+    },
+    "children": {
+      "limit": 50,
+      "listed": 0,
+      "fetched": 0,
+      "skipped": 0
+    },
+    "truncated": false,
+    "sample_size": 20
+  }
+}

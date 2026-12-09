@@ -1,74 +1,58 @@
 import type { PortfolioItem } from "@/data/portfolio";
-import { ExternalLink, Code2 } from "lucide-react";
+import { ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function PortfolioCard({ item }: { item: PortfolioItem }) {
+const projectThemes: Record<string, { background: string; foreground: string; muted: string; accent: string }> = {
+  "lutz-roofing": { background: "#153f32", foreground: "#f4f7f3", muted: "#c0d0c7", accent: "#9bd7a9" },
+  "maham-ali": { background: "#e7eee5", foreground: "#17231b", muted: "#526052", accent: "#176f43" },
+  "tabs-manager": { background: "#202521", foreground: "#f4f6f3", muted: "#b3bdb4", accent: "#8bd69f" },
+  "lofton-platform": { background: "#dce7e3", foreground: "#14231d", muted: "#50655b", accent: "#167a4b" },
+  "jailbreak-detection": { background: "#20252b", foreground: "#f3f5f7", muted: "#aeb8c2", accent: "#9cc5e8" },
+};
+
+export default function PortfolioCard({ item, index = 0 }: { item: PortfolioItem; index?: number }) {
+  const theme = projectThemes[item.id] ?? projectThemes["tabs-manager"];
   return (
-    <div data-reveal className="flex flex-col linear-card rounded-2xl overflow-hidden group active:scale-[0.99] transition-transform duration-200">
-      {/* Visual Header with Real Project Image Preview */}
-      <div className="h-56 relative overflow-hidden border-b border-[rgba(255,255,255,0.06)] bg-corvix-bg">
-        <Image
-          src={item.imageUrl}
-          alt={item.title}
-          fill
-          className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
-          sizes="(max-width: 768px) 100vw, 50vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-black/30 pointer-events-none" />
-        
-        {/* Top Controls / Links */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-          <span className="text-[10px] font-mono tracking-widest uppercase bg-black/60 backdrop-blur-md text-corvix-accent px-3 py-1 rounded-full border border-white/10">
-            {item.client}
-          </span>
-          <div className="flex items-center gap-2">
-            {item.githubUrl && (
-              <a
-                href={item.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${item.title} GitHub repository`}
-                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md hover:bg-white/20 flex items-center justify-center text-white border border-white/10 transition-colors"
-              >
-                <Code2 size={14} />
-              </a>
-            )}
-            {item.liveUrl && (
-              <a
-                href={item.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${item.title} live preview`}
-                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 w-8 h-8 rounded-full bg-corvix-accent hover:bg-corvix-accent-hover flex items-center justify-center text-black border border-white/10 transition-colors"
-              >
-                <ExternalLink size={14} />
-              </a>
-            )}
+    <article
+      id={`portfolio-project-${item.id}`}
+      className="portfolio-card"
+      data-project-index={index}
+      style={{
+        "--project-bg": theme.background,
+        "--project-fg": theme.foreground,
+        "--project-muted": theme.muted,
+        "--project-accent": theme.accent,
+      } as React.CSSProperties}
+    >
+      <div className="portfolio-card-visual">
+        <Link href={`/case-studies/${item.id}`} className="portfolio-card-image" aria-label={`View ${item.title} case study`}>
+          <Image src={item.imageUrl} alt={`${item.title} project preview`} fill sizes="100vw" loading="eager" fetchPriority="low" />
+        </Link>
+        <div className="portfolio-card-overlay">
+          <span className="portfolio-card-kicker">{item.client}</span>
+          <Link href={`/case-studies/${item.id}`} className="portfolio-card-open" aria-label={`Open ${item.title} case study`}>
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </Link>
+          <div className="portfolio-card-title-block">
+            <p>PROJECT / {String(index + 1).padStart(2, "0")}</p>
+            <h3>{item.title}</h3>
           </div>
         </div>
       </div>
-
-      <div className="p-6 flex flex-col flex-1 bg-corvix-card">
-        <h3 className="font-display font-bold text-xl text-corvix-text tracking-tight group-hover:text-white transition-colors mb-2">
-          {item.title}
-        </h3>
-        <p className="text-corvix-muted text-sm leading-relaxed flex-1 mb-6">
-          {item.description}
-        </p>
-        
-        <div className="flex flex-wrap gap-2 mb-6">
-          {item.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs bg-corvix-bg text-corvix-accent px-3 py-1 rounded-full font-medium border border-[rgba(255,255,255,0.04)]"
-            >
-              {tag}
-            </span>
-          ))}
+      <div className="portfolio-card-body">
+        <div className="portfolio-card-summary">
+          <p>{item.description}</p>
+          <div className="portfolio-card-tags" aria-label="Project capabilities">
+            {item.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
         </div>
-
-
+        <div className="portfolio-card-actions">
+          <Link href={`/case-studies/${item.id}`}>Explore project <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          {item.liveUrl && <a href={item.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} aria-hidden="true" /> Live site</a>}
+          {item.githubUrl && <a href={item.githubUrl} target="_blank" rel="noopener noreferrer"><Code2 size={13} aria-hidden="true" /> GitHub</a>}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

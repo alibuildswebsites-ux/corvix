@@ -1,0 +1,25 @@
+claude-seo warning: running as root, where Chromium's sandbox cannot start, so the page is rendered without it: a browser exploit would run as root.
+Run as a regular user to get the sandbox, or set CLAUDE_SEO_CHROMIUM_REQUIRE_SANDBOX=1 to fail instead of rendering unsandboxed.
+{
+  "url": "https://corvix-pi.vercel.app/",
+  "above_fold": {
+    "h1_visible": true,
+    "cta_visible": true,
+    "hero_image": "/_next/image?url=%2Fportfolio%2Flutz-roofing.webp&w=3840&q=75"
+  },
+  "mobile": {
+    "viewport_meta": true,
+    "horizontal_scroll": false,
+    "touch_targets_ok": true
+  },
+  "layout": {
+    "overlapping_elements": [],
+    "text_overflow": []
+  },
+  "fonts": {
+    "base_size": 16,
+    "readable": true
+  },
+  "sandbox": false,
+  "error": null
+}

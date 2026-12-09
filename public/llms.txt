@@ -1,13 +1,13 @@
 # Corvix Agency & Technical Hub - Austin, TX
 
-> Corvix is a software development, AI engineering, and business setup support agency based in Austin, Texas. We build production-grade web applications, cross-platform mobile apps, RAG systems, AI agent workflows, and U.S. business setup support for tech startups, founders, and scaling businesses.
+> Corvix is a remote-first software development and AI engineering agency serving Austin, Texas and clients beyond, with U.S. business setup support. We build production-grade web applications, cross-platform mobile apps, RAG systems, and AI agent workflows for tech startups, founders, and scaling businesses.
 
 ## Core Capabilities & Services
 
-- **Web Development Agency Austin, TX**: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Node.js, Laravel, Django. Performance-focused engineering, Core Web Vitals optimization, layout-stable CSS animations and Three.js visualizations, and headless CMS integration.
-- **AI Agent & Custom LLM Engineering**: Enterprise RAG (Retriever-Augmented Generation) architectures, vector databases (PGVector, Pinecone, Weaviate), multi-model orchestration (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro), and autonomous agent workflows.
-- **Mobile App Development**: React Native and Flutter cross-platform mobile applications for iOS and Android with biometrics, real-time WebSockets, offline sync, and App Store lifecycle management.
-- **U.S. Business Setup Support**: Entity formation coordination, EIN application assistance, governance documentation, banking-resolution paperwork, registered-agent coordination, and current FinCEN BOI-status guidance when applicable. U.S.-created companies are currently exempt from BOI reporting under FinCEN's August 11, 2026 final rule.
+- [Web Development Agency Austin, TX](https://corvix-pi.vercel.app/locations/austin-tx/web-development): Next.js 16, React 19, TypeScript, Tailwind CSS 4, Node.js, Laravel, Django. Performance-focused engineering, Core Web Vitals optimization, layout-stable CSS animations and Three.js visualizations, and headless CMS integration.
+- [AI Agent & Custom LLM Engineering](https://corvix-pi.vercel.app/locations/austin-tx/ai-development): Enterprise RAG (Retriever-Augmented Generation) architectures, vector databases (PGVector, Pinecone, Weaviate), multi-model orchestration (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro), and autonomous agent workflows.
+- [Mobile App Development](https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development): React Native and Flutter cross-platform mobile applications for iOS and Android with biometrics, real-time WebSockets, offline sync, and App Store lifecycle management.
+- [U.S. Business Setup Support](https://corvix-pi.vercel.app/locations/austin-tx/business-setup): Entity formation coordination, EIN application assistance, governance documentation, banking-resolution paperwork, registered-agent coordination, and current FinCEN BOI-status guidance when applicable. U.S.-created companies are currently exempt from BOI reporting under FinCEN's August 11, 2026 final rule.
 
 ## Location & Contact
 

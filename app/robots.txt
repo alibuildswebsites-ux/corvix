@@ -1,0 +1,6 @@
+# Update the Sitemap origin when the owned domain is configured.
+User-Agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://corvix-pi.vercel.app/sitemap.xml

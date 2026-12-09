@@ -1,0 +1,100 @@
+{
+  "url": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+  "source": "url",
+  "status_code": 200,
+  "headers_available": true,
+  "facts": {
+    "title": "Secure RAG Architecture Guide | Enterprise AI | Corvix",
+    "title_length": 54,
+    "title_count": 1,
+    "meta_description": "Learn how to build secure RAG pipelines for AI agents. Technical breakdown of vector databases, embedding models, and data sovereignty.",
+    "meta_description_length": 135,
+    "h1": [
+      "RAG Architectures: Implementing Secure Knowledge Bases"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": "utf-8",
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 30,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 74,
+      "query_params": []
+    },
+    "html_bytes": 40493,
+    "dom": {
+      "nodes": 226,
+      "max_depth": 11,
+      "max_children": 41,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:title": "Secure RAG Architecture Guide | Enterprise AI",
+      "og:description": "Learn how to build secure RAG pipelines for AI agents. Technical breakdown of vector databases, embedding models, and data sovereignty.",
+      "og:url": "https://corvix-pi.vercel.app/blog/rag-architectures-secure-knowledge-bases",
+      "og:type": "article"
+    },
+    "jsonld_blocks": 2,
+    "jsonld_invalid": 0,
+    "word_count": 336,
+    "words_measured": true,
+    "title_relevance": 0.67,
+    "description_relevance": 0.64
+  },
+  "findings": [
+    {
+      "id": "missing-og-image",
+      "severity": "Low",
+      "message": "The page has no og:image, so shared links show no preview image.",
+      "evidence": "og:title is present, og:image is not"
+    }
+  ],
+  "not_checked": [],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 1,
+    "total": 1,
+    "checks_run": 47
+  }
+}
