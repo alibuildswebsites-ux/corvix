@@ -11,6 +11,28 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "corvix-pi.vercel.app" }],
+        destination: "https://corvixlabs.tech/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.corvixlabs.tech" }],
+        destination: "https://corvixlabs.tech/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.corvix-pi.vercel.app" }],
+        destination: "https://corvixlabs.tech/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

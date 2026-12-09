@@ -1,0 +1,4 @@
+Contact: mailto:alibuildswebsites@gmail.com
+Expires: 2027-12-09T00:00:00.000Z
+Canonical: https://corvixlabs.tech/.well-known/security.txt
+Preferred-Languages: en

@@ -25,11 +25,11 @@ Corvix is a remote-first software development and AI engineering agency serving 
 
 ## Regional Specialization: Austin, Texas (Silicon Hills)
 Austin has emerged as a premier technology capital driven by semiconductor engineering heritage, venture capital expansion, and relocating enterprise tech leaders. Corvix serves the Austin ecosystem with custom software development and AI engineering tailored to businesses in Austin and remote clients:
-- **Location Hub**: https://corvix-pi.vercel.app/locations/austin-tx
-- **Austin Web Development**: https://corvix-pi.vercel.app/locations/austin-tx/web-development
-- **Austin AI Development**: https://corvix-pi.vercel.app/locations/austin-tx/ai-development
-- **Austin Mobile Apps**: https://corvix-pi.vercel.app/locations/austin-tx/mobile-app-development
-- **Austin Business Setup**: https://corvix-pi.vercel.app/locations/austin-tx/business-setup
+- **Location Hub**: https://corvixlabs.tech/locations/austin-tx
+- **Austin Web Development**: https://corvixlabs.tech/locations/austin-tx/web-development
+- **Austin AI Development**: https://corvixlabs.tech/locations/austin-tx/ai-development
+- **Austin Mobile Apps**: https://corvixlabs.tech/locations/austin-tx/mobile-app-development
+- **Austin Business Setup**: https://corvixlabs.tech/locations/austin-tx/business-setup
 
 ## Case Studies & Portfolio
 1. **Lofton Enterprise Platform**: Client and partner management engine built with Next.js & TypeScript.
@@ -39,5 +39,5 @@ Austin has emerged as a premier technology capital driven by semiconductor engin
 
 ## Contact Information
 - **Inquiries**: alibuildswebsites@gmail.com
-- **Website**: https://corvix-pi.vercel.app
+- **Website**: https://corvixlabs.tech
 - **SLA**: Initial scoping and response within 24 hours.

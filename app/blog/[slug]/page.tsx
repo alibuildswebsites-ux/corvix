@@ -48,6 +48,13 @@ function parseContent(post: BlogPost): ContentBlock[] {
   return output;
 }
 
+const CATEGORY_SERVICES: Record<string, { href: string; label: string }> = {
+  AI: { href: "/services/ai-integrations", label: "AI agents and intelligent support" },
+  Business: { href: "/services/business-setup", label: "business formation and setup" },
+  Engineering: { href: "/services/web-development", label: "web design and development" },
+  "Local SEO": { href: "/services/growth-infrastructure", label: "website growth and infrastructure" },
+};
+
 function getReadingTime(content: string) {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.ceil(words / 220))} min`;
@@ -159,7 +166,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <section className="article-author-box" aria-labelledby="article-author-heading" data-reveal>
         <h2 id="article-author-heading">About the author</h2>
-        <p>{post.author} publishes practical guides on {post.category.toLowerCase()} for founders and growing teams. Articles are researched against the primary sources listed above and revisited when the underlying platforms or rules change. Learn more <Link href="/about">about Corvix</Link> or browse <Link href={`/blog/category/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>more {post.category.toLowerCase()} articles</Link>.</p>
+        <p>{post.author} publishes practical guides on {post.category.toLowerCase()} for founders and growing teams. Articles are researched against the primary sources listed above and revisited when the underlying platforms or rules change. Related service: <Link href={(CATEGORY_SERVICES[post.category] ?? CATEGORY_SERVICES.Engineering).href}>{(CATEGORY_SERVICES[post.category] ?? CATEGORY_SERVICES.Engineering).label}</Link>. Learn more <Link href="/about">about Corvix</Link> or browse <Link href={`/blog/category/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>more {post.category.toLowerCase()} articles</Link>.</p>
       </section>
 
       <div className="article-back-row" data-reveal>

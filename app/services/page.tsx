@@ -3,12 +3,26 @@ import PageWrapper from "@/components/PageWrapper";
 import PageHeader from "@/components/PageHeader";
 import ServiceCard from "@/components/ServiceCard";
 import { services } from "@/data/services";
+import { SITE_URL } from "@/lib/site";
 import { Plus } from "lucide-react";
 
 export default function ServicesPage() {
 
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Corvix Services",
+    itemListElement: services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.title,
+      url: `${SITE_URL}/services/${service.slug}`,
+    })),
+  };
+
   return (
     <PageWrapper>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
       <div className="page-shell services-index-page">
 
         <PageHeader

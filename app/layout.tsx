@@ -43,8 +43,23 @@ export const metadata: Metadata = {
     "software development Austin",
     "AI development Austin"
   ],
-  alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: "Corvix Blog" }],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -88,7 +103,7 @@ const jsonLd = {
         { "@type": "Country", name: "United States" },
       ],
       description: "Corvix is a remote-first software development, AI engineering, and business setup agency serving Austin, Texas and teams beyond.",
-      sameAs: ["https://github.com/alibuildswebsites-ux"],
+      sameAs: ["https://github.com/alibuildswebsites-ux", "https://www.linkedin.com/company/crovixlabs"],
     },
     {
       "@type": "WebSite",

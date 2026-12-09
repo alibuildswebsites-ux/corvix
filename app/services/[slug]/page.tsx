@@ -10,6 +10,25 @@ import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+const SERVICE_FAQS = [
+  {
+    q: "How is pricing handled?",
+    a: "Pricing, payment terms, timelines, and deliverables are set out in a written proposal or statement of work accepted before work begins — submitting an inquiry does not create any obligation.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Share your goals, current setup and what you need help with through the contact form. We will review the brief and discuss a practical scope and next steps.",
+  },
+  {
+    q: "Can this service be tailored to an existing product or workflow?",
+    a: "Yes. We can discuss a new build, an improvement to an existing system or an integration with tools your team already uses. The right scope depends on your requirements and technical environment.",
+  },
+  {
+    q: "What happens after delivery?",
+    a: "We can discuss maintenance, support and future improvements as part of the project scope, based on the needs of your product or team.",
+  },
+];
+
 const AUSTIN_SERVICE_LINKS: Record<string, string> = {
   "web-development": "/locations/austin-tx/web-development",
   "mobile-development": "/locations/austin-tx/mobile-app-development",
@@ -137,9 +156,21 @@ export default async function ServicePage({ params }: Props) {
     serviceType: service.details,
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntityOfPage: `${SITE_URL}/services/${service.slug}`,
+    mainEntity: SERVICE_FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
   return (
     <div className="page-shell service-detail-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PageHeader
         eyebrow={service.tagline}
         title={service.title}
@@ -184,10 +215,9 @@ export default async function ServicePage({ params }: Props) {
       <section className="service-detail-faq" aria-labelledby="service-faq-heading">
         <div data-reveal><p className="eyebrow">Before we begin</p><h2 id="service-faq-heading">A few things to know.</h2></div>
         <div className="service-faq-list" data-reveal-stagger="0.08">
-          <details data-reveal><summary><span>How is pricing handled?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Pricing, payment terms, timelines, and deliverables are set out in a written proposal or statement of work accepted before work begins — submitting an inquiry does not create any obligation.</p></details>
-          <details data-reveal><summary><span>How do we get started?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Share your goals, current setup and what you need help with through the contact form. We will review the brief and discuss a practical scope and next steps.</p></details>
-          <details data-reveal><summary><span>Can this service be tailored to an existing product or workflow?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>Yes. We can discuss a new build, an improvement to an existing system or an integration with tools your team already uses. The right scope depends on your requirements and technical environment.</p></details>
-          <details data-reveal><summary><span>What happens after delivery?</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>We can discuss maintenance, support and future improvements as part of the project scope, based on the needs of your product or team.</p></details>
+          {SERVICE_FAQS.map((faq) => (
+            <details data-reveal key={faq.q}><summary><span>{faq.q}</span><Plus size={19} strokeWidth={1.6} aria-hidden="true" /></summary><p>{faq.a}</p></details>
+          ))}
         </div>
       </section>
 

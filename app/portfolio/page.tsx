@@ -4,6 +4,7 @@ import PageWrapper from "@/components/PageWrapper";
 import PageHeader from "@/components/PageHeader";
 import PortfolioRail from "@/components/PortfolioRail";
 import { portfolioItems } from "@/data/portfolio";
+import { SITE_URL } from "@/lib/site";
 
 type SortMode = "featured" | "title-asc" | "title-desc";
 
@@ -66,8 +67,21 @@ export default function PortfolioPage() {
     setSortMode("featured");
   }
 
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Corvix Portfolio",
+    itemListElement: portfolioItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.title,
+      url: `${SITE_URL}/case-studies/${item.id}`,
+    })),
+  };
+
   return (
     <PageWrapper>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
       <div className="page-shell portfolio-page-shell">
 
         <PageHeader

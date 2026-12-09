@@ -48,6 +48,13 @@ A modern frontend and a private retrieval system solve different problems. The w
 
 A practical review starts with the user journey. Identify which parts can be delivered as a stable shell, which data must be personalized, and which AI requests can run after the first useful view is visible. Keep secrets and privileged data access on trusted server boundaries. Do not expose database credentials or unrestricted vector-search access in browser code.
 
+
+5. Measure the shell instead of assuming it
+A static shell only helps if it shows content users can act on while the rest loads. Define the journeys that matter for an Austin startup site — homepage to pricing, pricing to signup, docs to support answer — and measure each one in the lab under throttled mobile conditions and in the field once Search Console data is connected. Compare time to first useful content and interaction readiness, not just total load time, and set a budget per route template so a slow dashboard cannot hide inside a healthy sitewide average. Re-check after every framework or dependency change; caching behaviour is a regression surface like any other.
+
+6. Give retrieval the same boundaries as the app
+The RAG layer needs the same discipline as the web app around it. Keep ingestion ownership explicit (which team, which sources, which review dates), carry tenant and user permissions into retrieval rather than filtering afterwards, and treat the vector store as part of the private network boundary rather than a hosted convenience. Build the evaluation set from representative questions — pricing, security review, onboarding, support escalations — with expected source documents, and test deletion and permission failures as deliberately as happy-path answers. Citations in the interface are not decoration; they are how users audit what the system grounded on.
+
 Conclusion
 The strongest stack is not a list of fashionable packages. It is a set of boundaries that make the product fast to understand, straightforward to secure, and inexpensive to change. Choose rendering and retrieval patterns around the real workload, then validate them with production-like data and measurements.
 `,
@@ -155,6 +162,13 @@ A low formation fee or a privacy feature is only one part of the operating cost.
 5. Match the jurisdiction to the operating model
 Compare the states against the facts that matter: where the founders work, where management decisions happen, where customers and employees are located, whether outside investment is expected, and what records must be public. Privacy provisions should be weighed against practical banking, diligence, and service-of-process needs. A structure that looks simple on paper can become expensive when it does not match how the company actually operates.
 
+
+6. Annual obligations belong in the cost comparison
+Formation fees are the smallest line in the comparison. Budget for the Wyoming annual report and licence tax (confirm current amounts and due dates with the Secretary of State), registered-agent continuity, and bookkeeping for the records banks and partners will request. Ownership or management changes should be reflected in the operating agreement and internal records promptly, not reconstructed later during diligence.
+
+7. Formation is the first document, not the finish line
+Sequence the setup so each step feeds the next: name and registered agent, articles of formation, EIN application, operating agreement, then tax accounts and banking preparation. Keep legal name and addresses identical across every document — mismatches between the formation certificate, EIN records, and bank paperwork are a common cause of delay. No step guarantees a bank account or a payment processor will accept the company; each institution applies its own eligibility rules. Founders operating from another country should also verify current FinCEN beneficial-ownership reporting guidance for their exact entity and ownership facts before relying on summaries, including this one.
+
 Conclusion
 Wyoming can be a reasonable option for some founders, but there is no universal best state for every business. Treat formation as a legal and operational design decision, not a shortcut to tax savings. Confirm the details with qualified U.S. counsel and a tax professional familiar with the founders' residency and business activity.
 
@@ -239,6 +253,7 @@ The move from chatbot to agent is a move from conversation design to systems eng
     title: "Miami’s Fintech Evolution: Why Performance Engineering is the Competitive Edge",
     excerpt: "Analyzing the role of sub-second latency and high-performance web architecture in Miami's burgeoning fintech scene.",
     date: "2026-04-15",
+    updated: "2026-12-09",
     author: "Corvix Engineering",
     category: "Engineering",
     targetLocation: "Miami",
@@ -265,6 +280,13 @@ A performance budget is most useful when it follows key journeys: sign-in, accou
 
 5. Plan for degraded dependencies
 Financial interfaces should remain understandable when a market-data feed, bank connection, or third-party service is slow. Show when data was last refreshed, distinguish loading from stale and failed states, and avoid implying that an incomplete result is current. Retrying every failed request can amplify an outage, so retries need limits, backoff, and idempotent operations.
+
+
+6. Measure transaction journeys, not page averages
+Fintech performance problems hide in journeys: sign-in, balance check, payment review, confirmation. Measure each step separately, in the lab under throttled conditions and in field data by route, watching the slow tail rather than the average — the users at the 75th percentile are often the ones abandoning transactions. Separate server response time from client rendering and third-party scripts, because the fix for a slow API is different from the fix for a heavy bundle. Set a budget per journey step and alert on regression before release, not after conversion drops.
+
+7. Design trust into financial interfaces
+Performance work in fintech is also trust work. Amounts, fees, and status (pending versus settled) should be unambiguous at every viewport size, and error states must preserve entered data so a failed submission never forces a user to retype payment details. Prevent double submission with clear in-progress states and idempotent handling behind the scenes. Session-timeout warnings should protect form state, and accessibility is a trust feature: amounts and confirmations must remain legible when text is enlarged. Speed gets users to the confirmation screen; clarity gets them to trust it.
 
 Conclusion
 Performance is a reliability property as much as a speed score. Build around the transactions and decisions users need to complete, measure them under realistic conditions, and make failure states explicit instead of hiding them behind animation or endless loading.
@@ -311,6 +333,10 @@ Production observability should connect frontend navigation, server rendering, A
 This guide was written as a version-specific look at Next.js 15 and React 19. Framework releases move quickly — suspect patterns that were opt-in or experimental in these versions may be stable, redesigned, or replaced in current releases, including how partial prerendering and caching are modelled. Before applying any pattern described here to a new project, check it against the current Next.js documentation for the version you will actually install, confirm the configuration your next.config and route segments require, and re-measure the affected routes in production-like conditions.
 
 The durable parts of the guide are the decision habits rather than any single API: choose rendering per route from the data each route actually needs, keep server-side boundaries explicit, and verify performance claims with measurements on your own workload instead of adopting a pattern because a release announcement recommends it.
+
+
+7. Observability is part of the architecture decision
+Enterprise scale is an operations property, not a framework feature. Document the rendering mode of every route, put error boundaries at segment level so one failure cannot white-screen a product area, and log structured events without secrets or personal data. Verify each deployment against a checklist — routes respond, metadata is correct, forms and server actions behave — and keep a rollback path that is faster than debugging forward. Performance budgets belong in the same conversation: bundle and route-level checks in CI catch the regressions that users otherwise report first.
 
 Conclusion
 Enterprise readiness comes from predictable boundaries and operational visibility. The framework provides useful primitives, but teams still need deliberate cache rules, authorization, failure handling, and a release process that verifies the journeys customers depend on. Check the framework's current documentation before adopting version-specific APIs, because defaults and capabilities evolve.
@@ -399,6 +425,7 @@ A secure RAG system is a governed information pipeline, not merely a vector data
     title: "The EIN Roadmap: Navigating US Business Compliance as a Non-Resident",
     excerpt: "A step-by-step technical guide for international founders obtaining an EIN and maintaining federal compliance.",
     date: "2026-04-08",
+    updated: "2026-12-09",
     author: "Corvix Business",
     category: "Business",
     readingTime: "6 min",
@@ -424,6 +451,13 @@ Before completing Form SS-4, confirm the legal entity name, formation jurisdicti
 
 4. Keep the EIN separate from banking and tax advice
 An EIN is a federal tax identifier, not an approval to open an account or a substitute for immigration, licensing, or tax analysis. Financial institutions apply their own identity, ownership, location, and risk policies. A bank may request formation documents, ownership information, a physical address, or additional verification even after an EIN has been issued. Keep copies of the submitted application and IRS correspondence with the company's formation records.
+
+
+6. Protect the letter and share the number selectively
+Treat the EIN confirmation letter as a foundational business record: store it securely, back it up, and share the number only where a bank, payroll provider, marketplace, or filing actually requires it. An EIN is not a password, but it is widely used as an identifier in fraud-prone onboarding flows, so unnecessary exposure creates avoidable risk. If the letter is lost, follow the IRS's current process for EIN verification rather than inventing a replacement number — institutions can usually verify an existing EIN through the IRS, and retaining the original letter prevents most of the problem.
+
+7. Keep records consistent when details change
+Legal name, business address, and responsible-party changes should be reflected consistently across IRS records, bank accounts, payroll, state tax accounts, and contracts. Inconsistencies between those records are a frequent cause of verification delays. When an entity changes its name or structure, follow the current IRS instructions for updating EIN records, then update downstream accounts in the same pass — and keep the old and new documents together so the chain of identity remains auditable.
 
 Conclusion
 International founders should use the current IRS Form SS-4 instructions as the authority for the application and seek professional help when ownership, residency, or tax classification is unclear. Receiving an EIN does not guarantee banking access or resolve every U.S. compliance obligation.
@@ -465,6 +499,13 @@ Give images, video, embeds, charts, and interactive canvases predictable dimensi
 5. Animate without reflowing the document
 Prefer transform and opacity for entrance and hover effects. Animating layout properties can make the browser recalculate geometry and can move surrounding content. Avoid inserting banners or expanding accordions above the current reading position without accounting for the shift. When a component must change its size, consider reserving room or keeping the interaction close to where the user triggered it.
 
+
+6. Fonts, media, and embeds are layout inputs
+Web fonts are a common late layout change: text reflows when the real font arrives. Choose the display strategy deliberately, measure with an uncached first visit, and keep fallback metrics as close to the web font as the tooling allows. Images, video, and embeds need reserved space in every template — ideally from the CMS schema itself, so editors cannot publish a shift. Skeleton screens only help when their boxes match the final layout; a skeleton of the wrong height is just a shift with extra steps.
+
+7. Test stability where users actually are
+Lab scores hide device variance. Test under throttled CPU and network, cold caches, late-arriving fonts, scrolled-to lazy media, and scroll-triggered animations, because each can move content after first paint. When a shift appears, attribute it with layout-shift performance entries that name the source element rather than guessing. Track field CLS per page template once Search Console data is connected, hold above-the-fold templates to a zero-shift budget, and keep animations on transform and opacity properties that cannot reflow the document.
+
 Conclusion
 A low CLS result is produced by predictable layout, not by removing all motion. Reserve media dimensions, load critical typography thoughtfully, and test both the initial page and the states that appear after user interaction.
 `,
@@ -504,6 +545,13 @@ Before splitting services, identify the resource or workflow that is actually li
 
 5. Make operational ownership part of the product
 As a team grows, every critical capability needs an owner, a runbook, and a way to see whether it is healthy. Define how incidents are detected, who can roll back a release, how data is restored, and which actions are safe to repeat. Document decisions that are expensive to reverse, but do not turn every minor implementation choice into a formal process.
+
+
+6. Prepare the evidence diligence actually reads
+Between MVP and Series A, technical claims stop being marketing and become diligence questions. Maintain the evidence as you build: architecture decision records explaining why major choices were made, a dependency inventory with licence and security posture, service objectives employees can name, incident history and postmortems, test coverage on critical paths, and data retention plus deletion capabilities. Reconstructing this record during a fundraise or acquisition costs more and convinces less than writing it down when decisions happen.
+
+7. Scale by strangling, not rewriting
+The cheapest scaling path is usually boundaries, not a new platform. Isolate the parts that change fastest — billing, onboarding, integrations — behind explicit interfaces, then migrate route by route behind flags with reconciliation checks. Load-test from realistic growth assumptions rather than vanity traffic numbers, and rehearse data migrations with rollback. A rewrite pauses feature delivery at exactly the moment growth demands it; strangling lets the product keep shipping while the foundation is replaced underneath.
 
 Conclusion
 The transition from MVP to Series A is not a mandate to adopt a complex architecture. It is a shift toward repeatable delivery, controlled risk, and evidence-led scaling. Build the next layer of reliability when the product and team give you a reason to need it.
@@ -545,6 +593,13 @@ Tool access should be narrow and explicit. Give an agent only the operations req
 5. Show the work and provide a recovery path
 People need to know what the agent is doing, which sources it used, and what remains unfinished. Keep an audit trail of tool calls and results, provide a clear stop or handoff option, and distinguish a proposed action from a completed one. When a tool fails, report the specific step that failed instead of silently claiming success.
 
+
+6. Evaluate agents with task suites, not transcripts
+Chatbot evaluation scores answers; agent evaluation must score outcomes. Build task suites from real support and operations cases and assert final state: the record was updated correctly, no unintended writes occurred, the right tool was chosen with the right permissions, and the agent escalated when data was missing instead of improvising. Measure cost and latency per completed task alongside correctness, and replay failures from production traces into the suite. Prompt, model, or tool changes should pass the suite before they ship — a fluent transcript is not evidence an agent did the task.
+
+7. Undo, audit, and human control by design
+Grade autonomy per action, not per product. Drafts, summaries, and tags can run unattended; sends, publishes, refunds, and record mutations should present the exact payload for approval and remain reversible where the underlying system allows it. Keep an immutable audit log of who or what acted, with per-tool kill switches and a user-visible activity history. The architectural shift from chatbot to agent is real, but trust is earned the same way in both worlds: show the work, allow recovery, and never let fluency substitute for verification.
+
 Conclusion
 A chatbot is primarily an interface for information. An agent is an application that can take actions on a user's behalf. The latter needs the same permission checks, testing, observability, and recovery design as any other production system.
 `,
@@ -584,6 +639,13 @@ A production component needs more than its ideal data state. Define what it show
 
 5. Verify semantics and keyboard behavior
 Use native elements for navigation, buttons, forms, and headings before adding custom ARIA. Every control needs an accessible name, visible focus, and an interaction that works without a pointer. Check contrast in both themes and test reduced-motion preferences. Automated checks help find omissions, but a short keyboard walkthrough often reveals issues that a build cannot.
+
+
+6. Test critical journeys, not just components
+Component tests catch rendering regressions; they do not prove a user can finish the job. Cover the journeys the business depends on — signup, checkout, search, settings saves — end to end against production-like data, including a keyboard-only pass. Server Actions and route handlers need negative tests as deliberately as happy paths: unauthenticated calls, wrong-tenant access, invalid input, and double-submission. Visual checks at key breakpoints catch the layout regressions unit tests are blind to. Test depth belongs where revenue and trust flow, not uniformly across every presentational component.
+
+7. Observe production behaviour and roll back safely
+Production-ready includes operable after launch. Report errors from boundaries with route, component, and release context — scrubbed of secrets and personal data — and attribute interaction latency (INP) to the specific handlers users touch. Tie feature flags to releases so behaviour can be traced, roll risky changes out gradually, and rehearse rollback to the previous build or flag state. A React 19 application with current patterns, real journey tests, and a rehearsed rollback is production-ready; the same code without observability is just deployed.
 
 Conclusion
 A production-ready React application is not defined by how many abstractions it contains. It is defined by clear component boundaries, predictable data flow, resilient states, good performance, and interactions that remain understandable to every user.
