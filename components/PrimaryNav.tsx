@@ -37,6 +37,7 @@ export default function PrimaryNav() {
   const resourcesTriggerRef = useRef<HTMLButtonElement>(null);
   const resourcesMenuRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
+  const mobileServicesTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -281,11 +282,19 @@ export default function PrimaryNav() {
                 <section className="mobile-nav-services-group" aria-labelledby="mobile-services-heading">
                   <button
                     id="mobile-services-heading"
+                    ref={mobileServicesTriggerRef}
                     type="button"
                     className="mobile-nav-services-trigger"
                     aria-expanded={mobileServicesOpen}
                     aria-controls="mobile-services-links"
-                    onClick={() => setMobileServicesOpen((open) => !open)}
+                    onClick={() => {
+                      if (mobileServicesOpen && mobilePanelRef.current?.contains(document.activeElement)) {
+                        setMobileServicesOpen(false);
+                        requestAnimationFrame(() => mobileServicesTriggerRef.current?.focus());
+                      } else {
+                        setMobileServicesOpen((open) => !open);
+                      }
+                    }}
                   >
                     <span>Service details</span>
                     <span className="mobile-nav-services-count">{String(services.length).padStart(2, "0")}</span>
@@ -296,23 +305,43 @@ export default function PrimaryNav() {
                       className={mobileServicesOpen ? "is-open" : ""}
                     />
                   </button>
-                  <div id="mobile-services-links" className="mobile-nav-services" hidden={!mobileServicesOpen}>
-                    {services.map((service) => (
-                      <Link
-                        key={service.slug}
-                        href={`/services/${service.slug}`}
-                        aria-current={pathname === `/services/${service.slug}` ? "page" : undefined}
-                        onClick={() => { setMobileOpen(false); setMobileServicesOpen(true); }}
+                  <AnimatePresence initial={false}>
+                    {mobileServicesOpen && (
+                      <motion.div
+                        id="mobile-services-links"
+                        className="mobile-nav-services"
+                        role="region"
+                        aria-labelledby="mobile-services-heading"
+                        initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <span>{service.title}</span>
-                        <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-                      </Link>
-                    ))}
-                  </div>
+                        {services.map((service) => (
+                          <Link
+                            key={service.slug}
+                            href={`/services/${service.slug}`}
+                            aria-current={pathname === `/services/${service.slug}` ? "page" : undefined}
+                            onClick={() => { setMobileOpen(false); setMobileServicesOpen(true); }}
+                          >
+                            <span>{service.title}</span>
+                            <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </section>
 
                 <div className="mobile-nav-bottom" style={{ "--menu-index": links.length + 1 } as CSSProperties}>
                   <p>Building useful digital products, with care.</p>
+                  <div className="mobile-nav-meta">
+                    <span className="mobile-nav-meta-label">Austin, Texas · Remote-first</span>
+                    <a href="mailto:alibuildswebsites@gmail.com" className="mobile-nav-meta-link">
+                      <span>alibuildswebsites@gmail.com</span>
+                      <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
+                    </a>
+                  </div>
                   <div className="mobile-nav-bottom-actions">
                     <Link href="/contact" className="mobile-nav-cta" onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
                       Start a project<span className="header-cta-icon" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={1.7} /></span>
