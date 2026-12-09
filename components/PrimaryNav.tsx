@@ -298,12 +298,9 @@ export default function PrimaryNav() {
                   >
                     <span>Service details</span>
                     <span className="mobile-nav-services-count">{String(services.length).padStart(2, "0")}</span>
-                    <ChevronDown
-                      size={17}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className={mobileServicesOpen ? "is-open" : ""}
-                    />
+                    <span className={`mobile-nav-services-chevron${mobileServicesOpen ? " is-open" : ""}`} aria-hidden="true">
+                      <ChevronDown size={15} strokeWidth={1.7} />
+                    </span>
                   </button>
                   <AnimatePresence initial={false}>
                     {mobileServicesOpen && (
@@ -312,21 +309,36 @@ export default function PrimaryNav() {
                         className="mobile-nav-services"
                         role="region"
                         aria-labelledby="mobile-services-heading"
-                        initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        initial={prefersReducedMotion ? false : "closed"}
+                        animate="open"
+                        exit="closed"
+                        variants={{
+                          open: { height: "auto", opacity: 1, transition: { duration: prefersReducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1], staggerChildren: prefersReducedMotion ? 0 : 0.035 } },
+                          closed: { height: 0, opacity: 0, transition: { duration: prefersReducedMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] } },
+                        }}
                       >
-                        {services.map((service) => (
-                          <Link
+                        {services.map((service, index) => (
+                          <motion.span
                             key={service.slug}
-                            href={`/services/${service.slug}`}
-                            aria-current={pathname === `/services/${service.slug}` ? "page" : undefined}
-                            onClick={() => { setMobileOpen(false); setMobileServicesOpen(true); }}
+                            className="mobile-nav-service-item"
+                            variants={{
+                              open: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] } },
+                              closed: { opacity: 0, transition: { duration: prefersReducedMotion ? 0 : 0.1 } },
+                            }}
                           >
-                            <span>{service.title}</span>
-                            <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-                          </Link>
+                            <Link
+                              href={`/services/${service.slug}`}
+                              aria-current={pathname === `/services/${service.slug}` ? "page" : undefined}
+                              onClick={() => { setMobileOpen(false); setMobileServicesOpen(true); }}
+                            >
+                              <span className="mobile-nav-service-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                              <span className="mobile-nav-service-text">
+                                <span className="mobile-nav-service-title">{service.title}</span>
+                                <span className="mobile-nav-service-tagline">{service.tagline}</span>
+                              </span>
+                              <span className="mobile-nav-service-arrow" aria-hidden="true"><ArrowUpRight size={14} strokeWidth={1.6} /></span>
+                            </Link>
+                          </motion.span>
                         ))}
                       </motion.div>
                     )}
