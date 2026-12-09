@@ -142,6 +142,11 @@ export default function PrimaryNav() {
             className={activeClass(link.href)}
           >
             {link.label}
+            {isActive(link.href) && (
+              prefersReducedMotion
+                ? <span className="primary-nav-active-indicator" aria-hidden="true" />
+                : <motion.span layoutId="primary-nav-active" className="primary-nav-active-indicator" aria-hidden="true" initial={false} transition={{ type: "spring", stiffness: 420, damping: 36, mass: 0.8 }} />
+            )}
           </Link>
         ))}
         <div
@@ -161,18 +166,35 @@ export default function PrimaryNav() {
           >
             Explore <ChevronDown size={14} strokeWidth={1.7} aria-hidden="true" />
           </button>
-          {resourcesOpen && (
-            <div id="resources-links" className="resources-popover">
-              <p className="resources-popover-label">Service details</p>
-              {services.map((service) => (
-                <Link key={service.slug} href={`/services/${service.slug}`} onClick={() => setResourcesOpen(false)}>
-                  {service.title}
-                </Link>
-              ))}
-              <p className="resources-popover-label">More</p>
-              <Link href="/contact" onClick={() => setResourcesOpen(false)}>Contact Corvix</Link>
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {resourcesOpen && (
+              <motion.div
+                id="resources-links"
+                className="resources-popover"
+                initial={prefersReducedMotion ? false : "hidden"}
+                animate="show"
+                exit="hidden"
+                style={{ transformOrigin: "top right" }}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.96, y: -4, transition: { duration: prefersReducedMotion ? 0 : 0.14, ease: [0.16, 1, 0.3, 1] } },
+                  show: { opacity: 1, scale: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1], staggerChildren: prefersReducedMotion ? 0 : 0.03 } },
+                }}
+              >
+                <p className="resources-popover-label">Service details</p>
+                {services.map((service) => (
+                  <motion.span key={service.slug} className="resources-popover-item" variants={prefersReducedMotion ? undefined : { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } } }}>
+                    <Link href={`/services/${service.slug}`} onClick={() => setResourcesOpen(false)}>
+                      {service.title}
+                    </Link>
+                  </motion.span>
+                ))}
+                <p className="resources-popover-label">More</p>
+                <motion.span className="resources-popover-item" variants={prefersReducedMotion ? undefined : { hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } } }}>
+                  <Link href="/contact" onClick={() => setResourcesOpen(false)}>Contact Corvix</Link>
+                </motion.span>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </nav>
 
@@ -185,9 +207,21 @@ export default function PrimaryNav() {
         aria-controls={mobileOpen ? "mobile-primary-menu" : undefined}
         onClick={() => setMobileOpen((open) => !open)}
       >
-        {mobileOpen
-          ? <X size={20} strokeWidth={1.7} aria-hidden="true" />
-          : <Menu size={20} strokeWidth={1.7} aria-hidden="true" />}
+        <AnimatePresence initial={false} mode="wait">
+          <motion.span
+            key={mobileOpen ? "close" : "open"}
+            className="mobile-menu-trigger-icon"
+            aria-hidden="true"
+            initial={prefersReducedMotion ? false : { opacity: 0, rotate: mobileOpen ? -70 : 70, scale: 0.8 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: mobileOpen ? 70 : -70, scale: 0.8 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {mobileOpen
+              ? <X size={20} strokeWidth={1.7} />
+              : <Menu size={20} strokeWidth={1.7} />}
+          </motion.span>
+        </AnimatePresence>
       </button>
 
       {typeof document !== "undefined" && createPortal(
@@ -212,10 +246,10 @@ export default function PrimaryNav() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="mobile-nav-title"
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 22 }}
-              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.24, ease: [0.2, 0.75, 0.25, 1] }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 34, mass: 0.9 }}
             >
               <div className="mobile-nav-inner">
                 <div className="mobile-nav-heading">
@@ -281,7 +315,7 @@ export default function PrimaryNav() {
                   <p>Building useful digital products, with care.</p>
                   <div className="mobile-nav-bottom-actions">
                     <Link href="/contact" className="mobile-nav-cta" onClick={() => { setMobileOpen(false); setMobileServicesOpen(false); }}>
-                      Start a project <ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" />
+                      Start a project<span className="header-cta-icon" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={1.7} /></span>
                     </Link>
                   </div>
                 </div>

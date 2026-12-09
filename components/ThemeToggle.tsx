@@ -48,7 +48,9 @@ export default function ThemeToggle({ mobile = false, buttonRef }: { mobile?: bo
       aria-label={`${theme === "dark" ? "Dark" : "Light"} theme selected`}
       aria-pressed={theme === "dark"}
     >
-      {theme === "light" ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+      <span key={theme} className="theme-toggle-icon" aria-hidden="true">
+        {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+      </span>
       <span className={mobile ? "mobile-theme-label" : "sr-only"}>{theme === "light" ? "Light theme selected" : "Dark theme selected"}</span>
     </button>
   );
