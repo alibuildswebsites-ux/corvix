@@ -67,6 +67,7 @@ export default function HomeWorkRail({ items }: HomeWorkRailProps) {
                   sizes="(max-width: 700px) calc(100vw - 40px), min(1200px, calc(100vw - 40px))"
                   priority={index === 0}
                   loading={index === 0 ? undefined : "lazy"}
+                  decoding="async"
                   fetchPriority={index === 0 ? "high" : "low"}
                   className="home-work-card-image"
                 />

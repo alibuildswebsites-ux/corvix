@@ -22,9 +22,9 @@ export default function ServicesPage() {
         </div>
         <h2 className="sr-only">Our Services</h2>
         <div className="services-page-grid" data-reveal-stagger="0.08">
-          {services.map((s) => (
+          {services.map((s, index) => (
             <div key={s.slug}>
-              <ServiceCard service={s} />
+              <ServiceCard service={s} index={index} />
             </div>
           ))}
         </div>

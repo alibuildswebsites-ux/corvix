@@ -27,7 +27,7 @@ export default function PortfolioCard({ item, index = 0 }: { item: PortfolioItem
     >
       <div className="portfolio-card-visual">
         <Link href={`/case-studies/${item.id}`} className="portfolio-card-image" aria-label={`View ${item.title} case study`}>
-          <Image src={item.imageUrl} alt={`${item.title} project preview`} fill sizes="(max-width: 600px) calc(100vw - 74px), min(1200px, calc(100vw - 72px))" priority={index === 0} loading={index === 0 ? undefined : "lazy"} fetchPriority={index === 0 ? "high" : "low"} />
+          <Image src={item.imageUrl} alt={`${item.title} project preview`} fill sizes="(max-width: 600px) calc(100vw - 74px), min(1200px, calc(100vw - 72px))" priority={index === 0} loading={index === 0 ? undefined : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "low"} />
         </Link>
         <div className="portfolio-card-overlay">
           <span className="portfolio-card-kicker">{item.client}</span>

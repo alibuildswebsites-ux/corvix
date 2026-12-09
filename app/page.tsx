@@ -32,7 +32,7 @@ export default function Home() {
             <Link href="/services" className="section-link">Explore all services <ArrowUpRight size={14} aria-hidden="true" /></Link>
           </div>
           <div className="home-services-grid" data-reveal-stagger="0.08">
-            {services.map((service) => <ServiceCard key={service.slug} service={service} />)}
+            {services.map((service, index) => <ServiceCard key={service.slug} service={service} index={index} />)}
           </div>
         </div>
       </section>

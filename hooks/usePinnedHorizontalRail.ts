@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import type { RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -13,14 +13,14 @@ type UsePinnedHorizontalRailOptions = {
   itemKey: string;
   slideSelector: string;
   triggerId: string;
-  ambientImages?: string[];
   onActiveIndexChange?: (index: number) => void;
 };
 
 /**
- * Shared scroll-scrubbed rail. The intro remains in normal document flow while
- * only the full-screen showcase stage pins. The horizontal transform is driven
- * directly by vertical scroll and naturally reverses on upward scrolling.
+ * Shared scroll-scrubbed rail. The section (heading + rail) pins as one unit;
+ * the horizontal transform is driven directly by vertical scroll and naturally
+ * reverses on upward scrolling. Only transform is animated (compositor-only),
+ * and will-change is applied just while the pin is active.
  */
 export function usePinnedHorizontalRail({
   sectionRef,
@@ -30,27 +30,9 @@ export function usePinnedHorizontalRail({
   itemKey,
   slideSelector,
   triggerId,
-  ambientImages = [],
   onActiveIndexChange,
 }: UsePinnedHorizontalRailOptions) {
   const prefersReducedMotion = usePrefersReducedMotion();
-
-  // Warm the compact, pre-blurred ambient artwork before a project becomes active.
-  useEffect(() => {
-    const preloads = ambientImages.map((source) => {
-      const image = new window.Image();
-      image.decoding = "async";
-      image.fetchPriority = "low";
-      image.src = source;
-      return image;
-    });
-    return () => {
-      preloads.forEach((image) => {
-        image.onload = null;
-        image.onerror = null;
-      });
-    };
-  }, [ambientImages]);
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -60,21 +42,7 @@ export function usePinnedHorizontalRail({
     if (!section || !pinTarget || !viewport || !track) return;
 
     const slides = Array.from(track.querySelectorAll<HTMLElement>(slideSelector));
-    const ambientLayers = Array.from(pinTarget.querySelectorAll<HTMLElement>("[data-rail-ambient]"));
     let activeIndex = -1;
-
-    const updateAmbient = (index: number) => {
-      const image = ambientImages[index];
-      if (!image || ambientLayers.length < 2) return;
-
-      // Keep one compositor-backed ambient layer. Swapping its image only at
-      // card boundaries avoids running two full-screen blur opacity tweens
-      // while the main track is being scrubbed by scroll.
-      const ambientLayer = ambientLayers[0];
-      ambientLayer.style.backgroundImage = `url("${image.replaceAll('"', "%22")}")`;
-      ambientLayer.classList.add("is-visible");
-      ambientLayers[1]?.classList.remove("is-visible");
-    };
 
     const setActiveIndex = (progress: number) => {
       const nextIndex = Math.min(
@@ -84,7 +52,6 @@ export function usePinnedHorizontalRail({
       if (nextIndex === activeIndex) return;
       activeIndex = nextIndex;
       section.dataset.activeIndex = String(nextIndex);
-      updateAmbient(nextIndex);
       slides.forEach((slide, index) => {
         if (index === nextIndex) slide.setAttribute("data-active", "");
         else slide.removeAttribute("data-active");
@@ -109,10 +76,6 @@ export function usePinnedHorizontalRail({
       return () => {
         delete section.dataset.motionMode;
         delete section.dataset.activeIndex;
-        ambientLayers.forEach((layer) => {
-          layer.classList.remove("is-visible");
-          layer.style.backgroundImage = "none";
-        });
       };
     }
 
@@ -122,7 +85,7 @@ export function usePinnedHorizontalRail({
     // slide count avoids transformed scale previews changing scrollWidth.
     const getTravelDistance = () => Math.max(0, (slides.length - 1) * viewport.clientWidth);
 
-    gsap.set(track, { x: 0, force3D: true, willChange: "transform" });
+    gsap.set(track, { x: 0, force3D: true });
 
     const tween = gsap.to(track, {
       x: () => -getTravelDistance(),
@@ -137,9 +100,11 @@ export function usePinnedHorizontalRail({
         end: () => `+=${getTravelDistance()}`,
         scrub: true,
         anticipatePin: 1,
+        fastScrollEnd: true,
         invalidateOnRefresh: true,
         onUpdate: (self) => setActiveIndex(self.progress),
         onRefresh: (self) => setActiveIndex(self.progress),
+        onToggle: (self) => gsap.set(track, { willChange: self.isActive ? "transform" : "" }),
       },
     });
 
@@ -154,14 +119,10 @@ export function usePinnedHorizontalRail({
       delete section.dataset.motionMode;
       delete section.dataset.activeIndex;
       slides.forEach((slide) => slide.removeAttribute("data-active"));
-      ambientLayers.forEach((layer) => {
-        layer.classList.remove("is-visible");
-        layer.style.backgroundImage = "none";
-      });
     };
   }, {
     scope: sectionRef,
-    dependencies: [itemKey, slideSelector, triggerId, prefersReducedMotion, onActiveIndexChange, ambientImages],
+    dependencies: [itemKey, slideSelector, triggerId, prefersReducedMotion, onActiveIndexChange],
     revertOnUpdate: true,
   });
 }
