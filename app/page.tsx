@@ -19,7 +19,7 @@ export default function Home() {
     <>
       <HomeHero />
 
-      <HomeWorkRail items={portfolioItems} />
+      <HomeWorkRail items={portfolioItems.map(({ id, title, client, description, imageUrl }) => ({ id, title, client, description, imageUrl }))} />
 
       <section className="home-services-section" id="services">
         <div className="site-container">
