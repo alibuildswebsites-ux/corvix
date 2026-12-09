@@ -117,6 +117,12 @@ Gather these before submitting any form, and keep the signed set together afterw
 
 After filing, the certificate, EIN letter, operating agreement, agent consent, and initial resolutions become the documents banks, partners, and investors ask for first. Store them in one controlled location with the compliance calendar from the previous section, and treat any change of ownership, management, address, or business activity as a trigger to review the set — not just the form that prompted it.
 
+
+9. What formation actually costs (and what it does not cover)
+The state filing fee for a Texas LLC certificate of formation is $300, payable to the Secretary of State when Form 205 is submitted online through SOSPortal or by mail (confirm the current amount and payment rules in the form instructions before filing, as fees and convenience charges change). That $300 is the state's charge for forming the entity — it is not an all-in setup price. An EIN from the IRS is free when obtained directly from the IRS; assistance services may charge for preparing the application, which is a service fee, not a government fee.
+
+Budget separately for the items around the filing: a commercial registered agent's annual fee if you do not serve as your own, any franchise-tax liability once thresholds apply (section 3), bookkeeping to keep formation, EIN, and banking records consistent, and bank account terms set by the institution. Quotes that bundle these into one "all-in" price should itemize the state fee, the agent fee, and the service fee separately — that breakdown, not the headline number, is what makes a formation quote comparable.
+
 Conclusion
 An LLC filing creates a legal entity; it does not automatically settle tax classification, licensing, banking eligibility, or compliance in other states. Plan the entity around the founders' actual operating footprint and get professional advice where the decision has legal or tax consequences.
 `,
@@ -126,6 +132,7 @@ An LLC filing creates a legal entity; it does not automatically settle tax class
       { label: "Texas Secretary of State: Forms and fees", url: "https://www.sos.state.tx.us/corp/forms.shtml" },
       { label: "IRS: Employer Identification Numbers", url: "https://www.irs.gov/businesses/employer-identification-number" },
       { label: "FinCEN: Beneficial Ownership Information", url: "https://www.fincen.gov/boi" },
+      { label: "Texas Secretary of State: Form 205 instructions and $300 filing fee", url: "https://www.sos.texas.gov/corp/instructions/205.shtml" },
     ],
   },
   {

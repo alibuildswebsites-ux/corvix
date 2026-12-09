@@ -69,7 +69,7 @@ const localFaqs = [
   },
   {
     q: "Can Corvix help out-of-state or international founders form a business in Texas?",
-    a: "Yes. We manage end-to-end entity setup including Texas LLC filings with the Secretary of State, IRS EIN registration for non-residents, operating agreements, and US bank resolution readiness.",
+    a: "Yes. Corvix provides administrative business-setup assistance — coordinating Texas LLC filings with the Secretary of State, IRS EIN applications for non-residents, operating agreements, and US bank resolution readiness — and coordinates qualified professionals when legal or tax advice is required. This is general information, not legal or tax advice.",
   },
 ];
 
